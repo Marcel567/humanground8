@@ -1,0 +1,1015 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Persoenlichkeitstest</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+:root{--bg:#fff;--bg2:#f5f4f0;--bg3:#eeecea;--t:#1a1a1a;--t2:#666560;--t3:#99978f;--bd:rgba(0,0,0,0.1);--r:12px;--r2:20px;--acc:#993C1D;--acc2:#712B13}
+@media(prefers-color-scheme:dark){:root{--bg:#1a1918;--bg2:#252321;--bg3:#2e2c2a;--t:#e8e4df;--t2:#9c9890;--t3:#6a6760;--bd:rgba(255,255,255,0.1)}}
+html,body{background:var(--bg)}
+body{font-family:-apple-system,BlinkMacSystemFont,sans-serif;color:var(--t);min-height:100vh;display:flex;justify-content:center;padding:0 20px}
+.app{width:100%;max-width:480px;padding:52px 0 80px}
+.screen{display:none}.screen.active{display:block}
+.hl{font-size:30px;font-weight:500;line-height:1.25;margin:0 0 16px}
+.hl em{font-style:italic;color:var(--acc)}
+.sub{font-size:16px;color:var(--t2);line-height:1.7;margin:0 0 10px}
+.sub2{font-size:16px;color:var(--acc);font-weight:500;margin:0 0 32px}
+.meta{display:flex;gap:18px;margin:0 0 28px;flex-wrap:wrap}
+.mi{font-size:13px;color:var(--t3);display:flex;align-items:center;gap:6px}
+.mi:before{content:'';width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.4;display:inline-block;flex-shrink:0}
+button.sbtn{display:block;background:var(--acc);color:#fff;border:none;border-radius:var(--r2);padding:17px;font-size:15px;font-weight:500;width:100%;text-align:center;margin:0 0 12px;cursor:pointer}
+.disc{font-size:12px;color:var(--t3);text-align:center}
+.divl{height:.5px;background:var(--bd);margin:32px 0}
+.pl{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--t3);margin:0 0 12px;text-transform:uppercase}
+.prows{display:flex;flex-direction:column;gap:6px}
+.prow{display:flex;gap:6px;flex-wrap:wrap}
+.pp{font-size:12px;font-weight:500;padding:6px 14px;border-radius:20px;border:.5px solid;white-space:nowrap}
+.pg{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC}
+.pt{background:#E1F5EE;color:#085041;border-color:#5DCAA5}
+.pa{background:#FAEEDA;color:#633806;border-color:#EF9F27}
+.po{background:#FAECE7;color:#712B13;border-color:#F0997B}
+.pk{background:#FBEAF0;color:#72243E;border-color:#ED93B1}
+.prog{margin:0 0 36px}
+.ptrack{height:6px;background:var(--bg3);border-radius:3px}
+.pfill{height:6px;border-radius:3px;background:var(--acc);transition:width .4s ease;width:0%}
+.pcnt{font-size:13px;font-weight:500;color:var(--acc);margin:8px 0 0;text-align:right}
+.qt{font-size:18px;font-weight:500;line-height:1.5;margin:0 0 24px}
+.opts{display:flex;flex-direction:column;gap:8px;margin:0 0 28px}
+.opt{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--r2);padding:14px 16px;display:flex;align-items:flex-start;gap:12px;cursor:pointer;user-select:none}
+.opt.sel{border-color:var(--acc);background:#FAECE7}
+@media(prefers-color-scheme:dark){.opt.sel{background:#3a1a0e}}
+.ol{width:24px;height:24px;border-radius:50%;background:var(--bg3);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:500;color:var(--t2);flex-shrink:0;margin-top:1px}
+.opt.sel .ol{background:var(--acc);color:#fff}
+.ot{font-size:14px;color:var(--t);line-height:1.5}
+.slabels{display:flex;justify-content:space-between;margin:0 0 10px}
+.slabel{font-size:11px;color:var(--t3)}
+.sdots{display:flex;gap:6px;margin:0 0 28px}
+.dot{flex:1;height:50px;background:var(--bg);border:.5px solid var(--bd);border-radius:var(--r);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:500;color:var(--t2);cursor:pointer;user-select:none}
+.dot.sel{background:var(--acc);border-color:var(--acc);color:#fff}
+.forced{display:flex;flex-direction:column;gap:8px;margin:0 0 28px}
+.fopt{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--r2);padding:16px 18px;cursor:pointer;user-select:none}
+.fopt.sel{border-color:var(--acc);background:#FAECE7}
+@media(prefers-color-scheme:dark){.fopt.sel{background:#3a1a0e}}
+.ft{font-size:14px;color:var(--t);line-height:1.6}
+.nav{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+button.nbk{font-size:13px;color:var(--t3);background:none;border:none;padding:8px 0;cursor:pointer}
+button.nnx{background:var(--acc);color:#fff;border:none;border-radius:var(--r);padding:12px 24px;font-size:14px;font-weight:500;cursor:pointer;opacity:.3;transition:opacity .15s}
+button.nnx.rdy{opacity:1}
+.rl{font-size:11px;font-weight:500;letter-spacing:.1em;color:var(--t3);margin:0 0 8px;text-transform:uppercase}
+.rn{font-size:40px;font-weight:500;line-height:1.1;margin:0 0 6px}
+.rd{font-size:13px;color:var(--t2);margin:0 0 28px}
+.bars{margin:0 0 28px}
+.br{display:flex;align-items:center;gap:10px;margin:0 0 10px}
+.brl{font-size:12px;color:var(--t2);width:110px;flex-shrink:0}
+.brt{flex:1;height:6px;border-radius:3px;background:var(--bg3)}
+.brf{height:6px;border-radius:3px;transition:width .8s ease;width:0%}
+.brp{font-size:12px;color:var(--t3);width:32px;text-align:right}
+.pt2{font-size:15px;color:var(--t);line-height:1.75;margin:0 0 14px}
+.mc{background:var(--bg2);border-radius:var(--r2);padding:16px 18px;margin:0 0 8px}
+.mlbl{font-size:10px;font-weight:500;letter-spacing:.08em;color:var(--t3);margin:0 0 6px;text-transform:uppercase}
+.mtxt{font-size:14px;color:var(--t);line-height:1.6;font-style:italic}
+.udiv{height:.5px;background:var(--bd);margin:28px 0 24px}
+.ul2{font-size:11px;font-weight:500;letter-spacing:.08em;color:var(--t3);margin:0 0 14px;text-transform:uppercase}
+.uis{display:flex;flex-direction:column;gap:8px;margin:0 0 24px}
+.ui{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--r2);padding:14px 16px;display:grid;grid-template-columns:1fr 20px;gap:12px;align-items:start}
+.uit{font-size:14px;font-weight:500;color:var(--t);margin:0 0 4px}
+.uih{font-size:13px;color:var(--t2);margin:0;line-height:1.5}
+.lico{opacity:.3;margin-top:2px}
+button.cbtn{display:block;border:none;border-radius:var(--r);padding:17px;font-size:15px;font-weight:500;width:100%;text-align:center;color:#fff;margin:0 0 12px;cursor:pointer}
+.cs{font-size:12px;color:var(--t3);text-align:center}
+.block-label{font-size:11px;font-weight:500;letter-spacing:.06em;color:var(--t3);margin:8px 0 0;display:flex;justify-content:space-between;align-items:center}
+.block-label span{color:var(--t2);font-weight:600}
+.block-dots{display:flex;gap:4px}
+.block-dot{width:6px;height:6px;border-radius:50%;background:var(--bg3);transition:background .3s}
+.block-dot.done{background:var(--acc)}
+.block-dot.active{background:var(--acc);opacity:.5}
+
+.ftitle{font-size:24px;font-weight:500;color:var(--t);margin:0 0 8px;line-height:1.3}
+.fsub{font-size:15px;color:var(--t2);line-height:1.65;margin:0 0 32px}
+.fq{font-size:15px;font-weight:500;color:var(--t);margin:0 0 14px}
+.treffer{display:flex;gap:8px;margin:0 0 28px}
+.treffer button{flex:1;background:var(--bg);border:.5px solid var(--bd);border-radius:var(--r2);padding:14px 8px;font-size:14px;font-weight:500;color:var(--t);cursor:pointer;text-align:center;transition:all .15s;-webkit-appearance:none}
+.treffer button.sel{border-color:var(--acc);background:#FAECE7}
+@media(prefers-color-scheme:dark){.treffer button.sel{background:#3a1a0e}}
+.fbtn{display:flex;flex-direction:column;gap:8px;margin:0 0 32px}
+.fbtn button{background:var(--bg);border:.5px solid var(--bd);border-radius:var(--r2);padding:14px 16px;font-size:14px;color:var(--t);cursor:pointer;text-align:left;transition:all .15s;-webkit-appearance:none}
+.fbtn button.sel{border-color:var(--acc);background:#FAECE7}
+@media(prefers-color-scheme:dark){.fbtn button.sel{background:#3a1a0e}}
+.fsubmit{display:block;background:var(--acc);color:#fff;border:none;border-radius:var(--r2);padding:17px;font-size:15px;font-weight:500;width:100%;text-align:center;cursor:pointer;margin:0 0 12px;opacity:.35;transition:opacity .15s;-webkit-appearance:none}
+.fsubmit.rdy{opacity:1}
+.thankyou{text-align:center;padding:60px 0}
+.ty-title{font-size:26px;font-weight:500;color:var(--t);margin:0 0 12px}
+.ty-sub{font-size:16px;color:var(--t2);line-height:1.65}
+</style>
+</head>
+<body>
+<iframe name="fs-iframe" style="display:none"></iframe>
+<form id="fs-form" action="https://formspree.io/f/xzdyzwbj" method="POST" target="fs-iframe" style="display:none">
+  <input name="profil" id="fs-profil">
+  <input name="getroffen" id="fs-getroffen">
+  <input name="report_qualitaet" id="fs-report">
+  <input name="weiterempfehlung" id="fs-empfehlung">
+  <input name="zahlungsbereitschaft" id="fs-preis">
+  <input type="text" name="_gotcha" style="display:none">
+</form>
+<div class="app">
+<div class="screen active" id="s-start">
+  <h1 class="hl">Dieser Test beschreibt dich so,<br>dass du denkst:<br><em>Woher wissen die das.</em></h1>
+  <p class="sub">Nicht nur Pers&#246;nlichkeit. Das Muster das tiefer sitzt , in dir, in deinen Beziehungen, in dem was sich immer wiederholt.</p>
+  <p class="sub2">Endlich benannt.</p>
+  <div class="meta">
+    <span class="mi">~20 Minuten</span>
+    <span class="mi">13 Profile</span>
+    <span class="mi">Anonym</span>
+  </div>
+  <button class="sbtn" id="btn-start">Test starten &#x2192;</button>
+  <p class="disc">Kostenlos &#183; Kein Account n&#246;tig</p>
+  <div class="divl"></div>
+  <p class="pl">M&#246;gliche Profile</p>
+  <div class="prows">
+    <div class="prow"><span class="pp pg">The Lucid</span><span class="pp pa">The Sentinel</span><span class="pp pk">The Driven</span></div>
+    <div class="prow"><span class="pp pt">The Available</span><span class="pp po">The Almost</span><span class="pp pg">The Composed</span></div>
+    <div class="prow"><span class="pp pk">The Witness</span><span class="pp pt">The Giving</span><span class="pp pa">The Flinch</span></div>
+    <div class="prow"><span class="pp po">The Willing</span><span class="pp pg">The Floating</span><span class="pp pt">The Proving</span><span class="pp pa">The Braced</span></div>
+  </div>
+</div>
+<div class="screen" id="s-question">
+  <div class="prog">
+  <div class="ptrack"><div class="pfill" id="pfill"></div></div>
+  <div style="display:flex;justify-content:center;gap:6px;margin:10px 0 0">
+    <div class="block-dot active" id="bd-0"></div>
+    <div class="block-dot" id="bd-1"></div>
+    <div class="block-dot" id="bd-2"></div>
+    <div class="block-dot" id="bd-3"></div>
+    <div class="block-dot" id="bd-4"></div>
+  </div>
+</div>
+  <div id="qcontent"></div>
+  <div class="nav"><button class="nbk" id="btn-back">&#x2190; Zur&#252;ck</button><button class="nnx" id="btn-next">Weiter &#x2192;</button></div>
+</div>
+<div class="screen" id="s-result"><div id="rcontent"></div></div>
+<div class="screen" id="s-report"><div id="report-content" style="padding-bottom:40px"></div></div>
+<div class="screen" id="s-feedback">
+  <h2 class="ftitle">Drei kurze Fragen.</h2>
+  <p class="fsub">Hilf dabei den Test besser zu machen. 60 Sekunden.</p>
+  <p class="fq">1. Wie sehr hat dich dein Profil getroffen?</p>
+  <div class="sdots" style="margin:0 0 6px">
+    <div class="dot" data-fb="treffer" data-v="1">1</div>
+    <div class="dot" data-fb="treffer" data-v="2">2</div>
+    <div class="dot" data-fb="treffer" data-v="3">3</div>
+    <div class="dot" data-fb="treffer" data-v="4">4</div>
+    <div class="dot" data-fb="treffer" data-v="5">5</div>
+    <div class="dot" data-fb="treffer" data-v="6">6</div>
+    <div class="dot" data-fb="treffer" data-v="7">7</div>
+    <div class="dot" data-fb="treffer" data-v="8">8</div>
+    <div class="dot" data-fb="treffer" data-v="9">9</div>
+    <div class="dot" data-fb="treffer" data-v="10">10</div>
+  </div>
+  <div class="slabels" style="margin:0 0 28px"><span class="slabel">gar nicht</span><span class="slabel">vollst&#228;ndig</span></div>
+  <p class="fq">2. Hat der Report etwas beschrieben das du dir selbst nie so klar formuliert h&#228;ttest?</p>
+  <div class="treffer" style="margin:0 0 28px">
+    <button data-fb="report" data-v="ja">Ja</button>
+    <button data-fb="report" data-v="teilweise">Teilweise</button>
+    <button data-fb="report" data-v="nein">Nein</button>
+  </div>
+  <p class="fq">3. W&#252;rdest du das jemandem weiterempfehlen?</p>
+  <div class="treffer" style="margin:0 0 32px">
+    <button data-fb="empfehlung" data-v="ja">Ja</button>
+    <button data-fb="empfehlung" data-v="vielleicht">Vielleicht</button>
+    <button data-fb="empfehlung" data-v="nein">Nein</button>
+  </div>
+  <button class="fsubmit" id="fb-submit">Weiter &#x2192;</button>
+</div>
+<div class="screen" id="s-preis">
+  <h2 class="ftitle">Noch eine Frage.</h2>
+  <p class="fsub">Optional , aber hilft sehr.</p>
+  <p class="fq">Was w&#228;rst du bereit daf&#252;r zu zahlen?</p>
+  <div class="fbtn" style="margin:0 0 32px">
+    <button data-fb="preis" data-v="0">Nichts</button>
+    <button data-fb="preis" data-v="2">2 &euro;</button>
+    <button data-fb="preis" data-v="3">3 &euro;</button>
+    <button data-fb="preis" data-v="4">4 &euro;</button>
+    <button data-fb="preis" data-v="5">5 &euro;</button>
+    <button data-fb="preis" data-v="mehr">Mehr als 5 &euro;</button>
+  </div>
+  <button class="fsubmit rdy" id="preis-submit">Absenden &#x2192;</button>
+</div>
+<div class="screen" id="s-thanks">
+  <div class="thankyou">
+    <p style="font-size:48px;margin:0 0 20px">&#10003;</p>
+    <h2 class="ty-title">Danke.</h2>
+    <p class="ty-sub">Das hilft wirklich. Dein Feedback macht den Test f&#252;r alle besser.</p>
+  </div>
+</div>
+</div>
+
+<script>
+(function(){
+
+var DC={K:'#534AB7',E:'#0F6E56',V:'#854F0B',A:'#993C1D',L:'#993556'};
+var DL={K:'Kontakt',E:'Einstimmung',V:'Vertrauen',A:'Autonomie',L:'Liebe/Sex.'};
+var DM={K:59,E:57,V:58,A:58,L:58};
+
+var P={
+lucid:{name:'The Lucid',c:'#534AB7',bg:'#EEEDFE',dl:'Kontakt \u00b7 Einstimmung',tx:['Wenn jemand dich fragt wie es dir geht \u2013 wirklich fragt, nicht h\u00f6flichkeitshalber \u2013 brauchst du einen Moment. Nicht weil du l\u00fcgst. Sondern weil du es tats\u00e4chlich erst herausfinden musst.','Aber hier ist was auch wahr ist: Du siehst Dinge die andere nicht sehen. Nicht oberflächlich – tief. Du hörst was zwischen den Zeilen steht, du spürst was in einem Raum liegt bevor jemand es ausspricht, du verstehst Menschen oft besser als sie sich selbst verstehen. Das ist keine Kleinigkeit. Das ist eine Fähigkeit zur Wahrnehmung die in einer lauten Welt selten ist. Und die Stille in dir – die dir manchmal wie Leere vorkommt – ist auch der Raum aus dem diese Klarheit kommt. Du trägst etwas in dir das die Welt braucht. Es wartet darauf, auch nach innen gerichtet zu werden.','Du bist intelligent, aufmerksam, oft der sch\u00e4rfste Beobachter im Raum. Du wei\u00dft viel \u00fcber andere Menschen. Aber \u00fcber dich selbst \u2013 was du gerade brauchst, was du f\u00fchlst, was du willst \u2013 da ist eine merkw\u00fcrdige Stille.','Irgendwann sehr fr\u00fch hat sich gezeigt dass deine Bed\u00fcrfnisse keine gute Idee waren. Also hast du aufgeh\u00f6rt so laut danach zu fragen. Und irgendwann auch aufgeh\u00f6rt so laut danach zu sp\u00fcren.','Was \u00fcbrig bleibt ist ein Leben das funktioniert \u2013 aber das sich manchmal von innen seltsam leer anf\u00fchlt. Eher wie ein Ton der etwas zu leise ist.','Das ist nicht K\u00e4lte. Das ist eine sehr alte Vorsicht.'],mo:'Jemand fragt dich was du dir w\u00fcnschst \u2013 zu Weihnachten, zum Geburtstag, f\u00fcr dich selbst. Und du merkst dass du keine Antwort hast. Nicht weil nichts da ist. Sondern weil du nicht wei\u00dft wie man das f\u00fchlt.',se:'Wissen was man will. Und es sagen d\u00fcrfen.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum der R\u00fcckzug manchmal nicht wie Schutz wirkt \u2013 sondern wie eine Falle die du dir selbst gebaut hast.'},{t:'Dein K\u00f6rper',h:'Wo die Stille sitzt. Und was passiert wenn jemand zu nah kommt bevor du bereit bist.'},{t:'Deine Beziehungen',h:'Warum du immer der bist der zuh\u00f6rt \u2013 und selten der dem zugeh\u00f6rt wird.'},{t:'Scham und Stolz',h:'"Ich wei\u00df nicht was ich f\u00fchle" und "Ich brauche niemanden" \u2013 zwei S\u00e4tze. Dieselbe Wurzel.'}]},
+composed:{name:'The Composed',c:'#534AB7',bg:'#EEEDFE',dl:'Kontakt \u00b7 Vertrauen',tx:['Du hast gelernt, auf dich selbst zu z\u00e4hlen.','Aber hier ist was auch wahr ist: Du hast gelernt zu tragen. Nicht weil es dir jemand beigebracht hat – sondern weil du es musstest. Und dabei ist etwas entstanden das wirklich stark ist: eine Verlässlichkeit, eine Ruhe unter Druck, eine Fähigkeit präsent zu bleiben wenn andere fallen. Menschen vertrauen dir weil du trägst. Das ist real. Und die Tiefe die du in dir hast – die du selten zeigst – ist genau weil du so viel gesehen und durchgetragen hast. Diese Tiefe ist noch lange nicht ausgeschöpft.','Das klingt nach St\u00e4rke \u2013 und es ist auch St\u00e4rke. Du kommst durch. Du l\u00f6st Probleme. Du brauchst niemanden um Entscheidungen zu treffen.','Aber es hat einen Ursprung den St\u00e4rke alleine nicht erkl\u00e4rt. Irgendwann hat sich gezeigt dass Abh\u00e4ngigkeit gef\u00e4hrlich ist. Also hast du die Abh\u00e4ngigkeit abgestellt. Still, \u00fcber Zeit.','Die Einsamkeit die daraus entsteht ist nicht die des Alleinseins. Es ist die Einsamkeit des Immer-stark-Seins. Des Nie-Fallenlassens.','Du bist nicht kalt. Du wei\u00dft nur noch nicht ob W\u00e4rme sicher ist.'],mo:'Jemand fragt dich wie es dir wirklich geht. Du antwortest. Und erst sp\u00e4ter merkst du dass du gar nicht geantwortet hast \u2013 du hast eine Version gezeigt. Die akzeptable. Die starke.',se:'Gesehen werden \u2013 nicht die Version. Sondern das darunter.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum N\u00e4he sich manchmal gleichzeitig nach Sehnsucht und Bedrohung anf\u00fchlt.'},{t:'Dein K\u00f6rper',h:'Wo die Version sitzt. Und wo du bist wenn sie nicht gebraucht wird.'},{t:'Deine Beziehungen',h:'Warum du gebraucht wirst \u2013 aber selten wirklich gesehen.'},{t:'Scham und Stolz',h:'"Ich bin zu schwach" und "Ich bin der Fels" \u2013 zwei S\u00e4tze. Dieselbe Wunde.'}]},
+available:{name:'The Available',c:'#0F6E56',bg:'#E1F5EE',dl:'Einstimmung \u00b7 Autonomie',tx:['Du gibst viel. Und du sagst dabei fast immer Ja.','Aber hier ist was auch wahr ist: Du hast ein Herz das wirklich da ist. Nicht performt, nicht strategisch – wirklich. Die Feinfühligkeit mit der du merkst was jemand braucht bevor er es sagt, die Bereitschaft die du zeigst, die Loyalität die du trägst – das sind Qualitäten die Beziehungen tragen und Menschen halten. Du weißt wie man da ist. Wirklich da. Das Einzige was noch fehlt ist zu lernen auch für dich selbst so da zu sein wie du es für andere bist. Das würde alles verändern.','Nicht weil du kein Nein kennst. Du kennst es \u2013 du sp\u00fcrst es sogar deutlich. Aber zwischen dem Sp\u00fcren und dem Aussprechen liegt etwas das sich nicht \u00fcberqueren l\u00e4sst. Die Angst zu entt\u00e4uschen. Das Gef\u00fchl dass Liebe irgendwie mit Verf\u00fcgbarkeit zusammenh\u00e4ngt.','Also gibst du. Du bist da. Du h\u00f6rst zu. Du hilfst. Im Job, in Freundschaften, in engen Verbindungen \u2013 \u00fcberall.','Und irgendwann, wenn die Ersch\u00f6pfung gro\u00df genug ist, ziehst du dich zur\u00fcck \u2013 ohne Erkl\u00e4rung. Das ist die einzige L\u00f6sung die du gelernt hast f\u00fcr ein Dilemma das unl\u00f6sbar scheint.','Die Antwort liegt nicht bei den anderen. Sie liegt in dem Moment vor dem Ja.'],mo:'Du hast wieder Ja gesagt. Auf dem Heimweg merkst du wie leer du bist. Und du wei\u00dft nicht genau wann du angefangen hast, dich selbst zu vergessen.',se:'Nein sagen \u2013 und danach immer noch geliebt werden.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum das Ja-Sagen sich manchmal nicht wie Gro\u00dfz\u00fcgigkeit anf\u00fchlt \u2013 sondern wie Kontrolle.'},{t:'Dein K\u00f6rper',h:'Was der K\u00f6rper schon lange wei\u00df bevor der Kopf es wahrhaben will.'},{t:'Deine Beziehungen',h:'Warum du immer den anziehst der viel braucht \u2013 und was das kostet.'},{t:'Scham und Stolz',h:'"Ich verdiene keinen Raum" und "Ich bin die St\u00fctze" \u2013 eine Leere.'}]},
+giving:{name:'The Giving',c:'#0F6E56',bg:'#E1F5EE',dl:'Einstimmung \u00b7 Vertrauen',tx:['Du gibst. Das ist nicht in Frage.','Aber hier ist was auch wahr ist: Du weißt wie man Verbindung hält. Die Stabilität die du in Beziehungen schaffst, die Verlässlichkeit die du zeigst, die Art wie du weißt was jemand braucht – das ist eine echte Fähigkeit die nicht viele haben. Und da ist auch ein echtes Herz dahinter. Wenn das Geben wirklich frei wird – wenn es aus Fülle kommt statt aus Angst – wird es noch schöner sein als es jetzt schon ist.','Aber wenn du ehrlich bist \u2013 und das ist die Stelle die zwickt \u2013 gibst du selten ohne eine Art innerer Buchhaltung. Nicht bewusst. Nicht b\u00f6swillig.','Wer gibt bestimmt das Tempo. Wer gibt hat die F\u00e4den.','Das zeigt sich \u00fcberall \u2013 im Alltag, in Freundschaften, in engen Verbindungen. Du bist loyal, verl\u00e4sslich, pr\u00e4sent. Menschen sch\u00e4tzen dich. Aber wenn jemand nicht auf deine Art braucht, sondern einfach nah kommen will \u2013 dann bist du \u00fcberfordert. Irgendwann war Vertrauen teuer. Und seitdem gibst du bevor jemand etwas fordern kann. So bleibst du die Gebende. Nie die Abh\u00e4ngige.','Das funktioniert. Lange. Und es hat einen Preis den du manchmal abends sp\u00fcrst.'],mo:'Jemand tut etwas Unerwartetes Nettes f\u00fcr dich \u2013 ohne Anlass. Und dein erster Gedanke ist nicht Freude. Es ist: Was erwartet er jetzt?',se:'Etwas bekommen ohne im Gegenzug etwas leisten zu m\u00fcssen. Einfach so.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum Ersch\u00f6pfung bei dir oft so sp\u00e4t kommt \u2013 und dann so pl\u00f6tzlich.'},{t:'Dein K\u00f6rper',h:'Wo die Kontrolle sitzt. Und was passiert wenn jemand gibt ohne dass du es erwartet hast.'},{t:'Deine Beziehungen',h:'Warum du wei\u00dft was alle brauchen \u2013 und selten wei\u00dft was du selbst brauchst.'},{t:'Scham und Stolz',h:'"Ohne Geben bin ich nichts" und "Ich sorge besser als alle anderen" \u2013 eine Wurzel.'}]},
+sentinel:{name:'The Sentinel',c:'#854F0B',bg:'#FAEEDA',dl:'Vertrauen (sehr dominant)',tx:['Es gab einen Moment \u2013 vielleicht mehrere \u2013 in dem du ausgeliefert warst.','Aber hier ist was auch wahr ist: Du siehst was andere nicht sehen. Diese Fähigkeit Situationen zu lesen, Muster zu erkennen, Dinge vorauszusehen bevor sie passieren – das ist ein hochentwickeltes Wahrnehmungssystem das dich durch vieles getragen hat. Du hast überlebt und navigiert und dich behauptet in Situationen die andere zerbrochen hätten. Das erfordert eine innere Stärke und Intelligenz die real ist. Die Wachheit die dir manchmal zur Last wird – sie hat auch dafür gesorgt dass du heute hier bist, mit der Klarheit und Tiefe die du hast. Die Frage ist nicht ob diese Fähigkeit gut ist. Sie ist gut. Die Frage ist ob sie sich irgendwann auch ausruhen darf.','Nicht unbedingt dramatisch. Manchmal sehr subtil. Aber du hast gesp\u00fcrt: hier bin ich abh\u00e4ngig, und das wird ausgenutzt.','Das Nervensystem vergisst das nicht. Es lernt. Und was es gelernt hat ist: Kontrolle ist Sicherheit. Im Beruf, in Gruppen, in jeder sozialen Konstellation \u2013 du liest Situationen bevor sie dich lesen. Du wei\u00dft fr\u00fch wer was will. Das ist keine Paranoia. Das ist ein sehr gut trainiertes Fr\u00fchwarnsystem.','Was es dir kostet ist nicht sofort sichtbar. Es kostet dich echte Verbindung \u2013 zu Menschen, zu Momenten, manchmal zu dir selbst. Nicht weil du sie nicht willst \u2013 sondern weil echte Verbindung bedeutet: der andere sieht dich auch dort wo du nicht vorbereitet bist.','Du bist nie ganz entspannt. Auch wenn nichts passiert. Irgendwo l\u00e4uft immer ein leiser Scan.'],mo:'Ein Abend wo alles gut ist. Menschen die du magst, kein Druck. Und du merkst dass du trotzdem nicht ganz da bist. Ein Teil von dir h\u00e4lt Wache.',se:'Einmal die Wache niederlegen. Nicht weil es sicher ist \u2013 sondern weil jemand da ist dem es egal w\u00e4re wenn du verletzlich bist.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Bei dir ist eine Dimension so dominant dass sie alle anderen f\u00e4rbt.'},{t:'Dein K\u00f6rper',h:'Was ein Nervensystem das nie ganz abschaltet kostet. Und wo es sich zeigt.'},{t:'Deine Beziehungen',h:'Warum du da bist \u2013 aber nie ganz rein l\u00e4sst.'},{t:'Scham und Stolz',h:'"Ich bin ohnm\u00e4chtig" und "Ich durchschaue alle" \u2013 das Fr\u00fchwarnsystem von beiden Seiten.'}]},
+flinch:{name:'The Flinch',c:'#854F0B',bg:'#FAEEDA',dl:'Vertrauen \u00b7 Liebe/Sexualit\u00e4t',tx:['Du willst geliebt werden. Das wei\u00dft du.','Aber hier ist was auch wahr ist: Du fühlst tief. Die Intensität mit der du in Verbindungen einsteigst, die Aufmerksamkeit mit der du den anderen siehst – das ist echt und das ist selten. Du hast eine Kapazität für Nähe die größer ist als du glaubst. Das Weggehen ist nicht weil du nicht liebst – es ist weil du so tief liebst dass es sich gefährlich anfühlt. Jemand der so tief liebt hat das Potenzial für Verbindungen die wirklich halten.','Was du weniger wei\u00dft: dass du alles tust um es zu verhindern \u2013 sobald es zu nah kommt.','Nicht absichtlich. Aber da ist ein Muster das sich wiederholt. Am Anfang: Intensit\u00e4t, Verbindung. Und dann \u2013 zieht sich etwas in dir zur\u00fcck.','Also hast du Strategien entwickelt. Du sorgst daf\u00fcr dass du diejenige bist die geht, bevor die andere Person gehen kann.','Die Ersch\u00f6pfung davon kennst du. Das st\u00e4ndige Performen. Das Nicht-ankommen.'],mo:'Du merkst dass du jemanden magst \u2013 wirklich magst. Und dein erster Gedanke ist: Wie komme ich hier wieder raus.',se:'Geliebt werden ohne etwas daf\u00fcr leisten zu m\u00fcssen.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum Geben f\u00fcr dich manchmal eine Schutzstrategie ist \u2013 und keine Gro\u00dfz\u00fcgigkeit.'},{t:'Dein K\u00f6rper',h:'Wo der Flinch sitzt. Und wie er sich k\u00f6rperlich zeigt bevor du ihn merkst.'},{t:'Deine Beziehungen',h:'Warum Intensit\u00e4t am Anfang sicher ist \u2013 und Tiefe es nicht ist.'},{t:'Scham und Stolz',h:'"Wenn er mich kennt, geht er" und "Ich gehe immer zuerst" \u2013 dieselbe alte Wunde.'}]},
+willing:{name:'The Willing',c:'#993C1D',bg:'#FAECE7',dl:'Autonomie \u00b7 Einstimmung',tx:['Du bist fast immer freundlich. Zuverl\u00e4ssig. Niemand w\u00fcrde dich als Problem bezeichnen.','Aber hier ist was auch wahr ist: Du hast soziale Intelligenz auf einem Level das selten ist. Du weißt wie Räume funktionieren, du spürst was gebraucht wird, du baust Brücken wo andere Konflikte sehen. Das ist eine echte Stärke. Und der starke Wille der innen ist – der der sich gegen dein Ja aufbäumt – der zeigt dass du weißt was du willst. Du hast es nur noch nicht gelernt es zu sagen. Die Fähigkeit ist da. Sie braucht Raum.','Das ist auch das Problem.','Du hast fr\u00fch gelernt dass dein Wohlbefinden weniger wichtig ist als die Harmonie im Raum. Also hast du dich angepasst. Im Job, in Freundschaften, in engen Verbindungen \u2013 bist nett geblieben auch wenn du eigentlich w\u00fctend warst. Hast Ja gesagt wenn du Nein meintest.','Innen sieht es anders aus. Da ist ein starker Wille. Eigene Meinungen. Groll der sich aufbaut wenn du wieder \u00fcbergangen wurdest.','Du wei\u00dft oft erst hinterher was du gebraucht h\u00e4ttest. Und du fragst dich manchmal ob du \u00fcberhaupt ein Recht darauf hast.'],mo:'Du hast wieder nachgegeben. Nicht weil du \u00fcberzeugt warst. Sondern weil der Konflikt sich schlimmer angef\u00fchlt hat als das Ergebnis.',se:'F\u00fcr sich selbst eintreten \u2013 und danach immer noch dazugeh\u00f6ren.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum der R\u00fcckzug sich manchmal wie Freiheit anf\u00fchlt \u2013 und dann doch nicht.'},{t:'Dein K\u00f6rper',h:'Wo sich die komprimierte Energie sammelt. Nacken, Schultern, R\u00fccken \u2013 kein Zufall.'},{t:'Deine Beziehungen',h:'Warum die Menschen um dich herum oft nicht wissen wer du wirklich bist.'},{t:'Scham und Stolz',h:'"Ich entt\u00e4usche alle" und "Ich bin unkompliziert" \u2013 beide sch\u00fctzen dasselbe.'}]},
+almost:{name:'The Almost',c:'#993C1D',bg:'#FAECE7',dl:'Autonomie \u00b7 Liebe/Sexualit\u00e4t',tx:['N\u00e4he ist sch\u00f6n. Bis sie zu nah wird.','Aber hier ist was auch wahr ist: Du liebst tiefer als die meisten. Die Sehnsucht nach echter Verbindung die du in dir trägst ist keine Schwäche – sie ist eine Kapazität. Eine Fähigkeit zur Tiefe die viele Menschen nie entwickeln. Du weißt wie Nähe sich anfühlt wenn sie wirklich ist. Du erkennst das Echte sofort – und das Unechte genauso. Die Wand die du gebaut hast, hat diese Tiefe nicht zerstört. Sie hat sie beschützt bis jemand kommt der sie verdient.','Du sehnst dich nach echter Verbindung \u2013 das ist real, das ist tief. Aber da ist gleichzeitig etwas das sich zusammenzieht wenn jemand wirklich nah kommt.','Also h\u00e4ltst du eine gewisse Distanz. Du bist dabei \u2013 aber nicht ganz. Du gibst \u2013 aber mit einer unsichtbaren Grenze die du nicht erkl\u00e4ren kannst.','Was das ausl\u00f6st: Verbindungen die nie ganz ankommen. Menschen die dir nahekommen sp\u00fcren dass da eine Wand ist. Am deutlichsten in dem was am engsten werden will.','Das ist die Narbe einer alten Erfahrung: dass Liebe bedeutet sich selbst aufzugeben.'],mo:'Jemand liebt dich. Wirklich. Und du merkst dass dich das nicht beruhigt \u2013 sondern unter Druck setzt.',se:'Nah sein d\u00fcrfen und trotzdem noch du selbst bleiben.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum die Wand die du baust manchmal unsichtbar ist \u2013 auch f\u00fcr dich selbst.'},{t:'Dein K\u00f6rper',h:'Wo sich das Festhalten k\u00f6rperlich zeigt. Und warum Entspannung sich manchmal gef\u00e4hrlicher anf\u00fchlt als Anspannung.'},{t:'Deine Beziehungen',h:'Warum du genau in dem Moment sabotierst wenn es wirklich gut werden k\u00f6nnte.'},{t:'Scham und Stolz',h:'"Ich bin zu viel" und "Ich brauche das nicht" \u2013 zwei S\u00e4tze. Dieselbe Wurzel.'}]},
+driven:{name:'The Driven',c:'#993556',bg:'#FBEAF0',dl:'Liebe/Sexualit\u00e4t \u00b7 Autonomie',tx:['Du wei\u00dft wie man einen Raum betritt.','Aber hier ist was auch wahr ist: Du bewegst Räume. Die Energie die du mitbringst, die Präsenz die du hast, die Art wie du andere inspirierst – das ist nicht nur Performance. Das ist ein Teil von dir der wirklich da ist. Und wenn diese Energie nicht mehr geliefert werden muss sondern frei fließt – wenn sie wirklich deins ist – wird das was du bereits kannst noch viel größer werden.','Pr\u00e4senz. Energie. Das Gef\u00fchl dass etwas passiert wenn du da bist. Das ist real \u2013 keine Einbildung.','Was sie nicht sehen: wie viel Arbeit das kostet. Du hast fr\u00fch gelernt dass Zuneigung etwas ist das man verdient. Durch Leistung. Durch Aussehen. Durch das richtige Auftreten. Im Beruf funktioniert das oft \u2013 du lieferst, du wirst gesehen. Aber auch dort ist nie ganz klar: Werde ich f\u00fcr das gesehen was ich bin \u2013 oder f\u00fcr das was ich leiste?','In engen Verbindungen wird das lauter. Du willst tief verbunden sein. Aber du zeigst dich nur so weit es sicher ist. Du gehst lieber zuerst als zu warten.','Darunter liegt etwas sehr Zartes. Die Erfahrung dass dein offenes Herz einmal nicht willkommen war.'],mo:'Du merkst dass du jemandem imponierst. Und gleichzeitig fragst du dich: W\u00fcrde er mich noch m\u00f6gen wenn er w\u00fcsste wie ich wirklich bin?',se:'Einmal nicht performen m\u00fcssen. Und trotzdem bleiben d\u00fcrfen.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum das Geben f\u00fcr dich manchmal ein Schutzschild ist \u2013 und kein Geschenk.'},{t:'Dein K\u00f6rper',h:'Der Unterschied zwischen getriebener Energie und freier Energie \u2013 und was er kostet.'},{t:'Deine Beziehungen',h:'Warum du gehst genau wenn jemand dich mit Makeln kennt \u2013 und trotzdem geblieben w\u00e4re.'},{t:'Scham und Stolz',h:'"Ich habe einen Makel" und "Ich bin makellos" \u2013 der Kampf der nie endet.'}]},
+witness:{name:'The Witness',c:'#993556',bg:'#FBEAF0',dl:'Liebe/Sexualit\u00e4t \u00b7 Kontakt',tx:['Du liebst Menschen. Das ist keine Phrase \u2013 das ist etwas das du k\u00f6rperlich sp\u00fcrst.','Aber hier ist was auch wahr ist: Du hast eine Fähigkeit zur Tiefe und zur Reflexion die selten ist. Die Art wie du Menschen siehst, wie du zuhörst, wie du Komplexität hältst – das ist ein Geschenk. Und die Fähigkeit zu fühlen die in dir ist – auch wenn sie manchmal gespalten wirkt – ist größer als du dir vorstellst. Jemand der so tief fühlen kann wenn die Bedingungen stimmen, hat eine Kapazität für Verbindung die die meisten nie erreichen.','Und dann ist da das Andere. Die k\u00f6rperliche Seite. Die funktioniert. Aber selten zur gleichen Zeit mit dem offenen Herzen.','Nicht dass du lieblos w\u00e4rst. Sondern dass die Gleichzeitigkeit fehlt.','Das hat mit einer alten Schutzreaktion zu tun. Irgendwann war ganz offen sein zu viel. Also hat ein Teil von dir begonnen aufzuteilen.','Manchmal bist du bei jemandem und merkst dass du nicht wirklich da bist. Du beobachtest statt zu f\u00fchlen.'],mo:'Du bist in einem Moment der eigentlich sch\u00f6n ist. Und merkst dass du ihn von innen beobachtest. Als w\u00e4rst du eine Sekunde zu sp\u00e4t in deinem eigenen Leben.',se:'Einmal ganz da sein. Nicht beobachten. Nicht aufteilen. Einfach da.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum die Spaltung sich manchmal selbst aufrechterh\u00e4lt \u2013 auch wenn du sie l\u00e4ngst erkannt hast.'},{t:'Dein K\u00f6rper',h:'Was k\u00f6rperlich passiert in dem Moment wenn beides gleichzeitig m\u00f6glich w\u00e4re.'},{t:'Deine Beziehungen',h:'Warum Tiefe m\u00f6glich ist \u2013 und trotzdem immer ein letzter Schritt fehlt.'},{t:'Scham und Stolz',h:'"Ich bin zu viel" und "Ich bin tiefer als die meisten" \u2013 Reflexion als Schutz.'}]},
+floating:{name:'The Floating',c:'#534AB7',bg:'#EEEDFE',dl:'Kontakt \u00b7 Liebe/Sexualit\u00e4t',tx:['Jemand der dir wichtig ist sagt: Ich vermisse dich. Und du bist gerade bei ihm.','Aber hier ist was auch wahr ist: Du trägst eine besondere Art von Sanftheit in dir. Eine Offenheit, eine Wärme, eine Bereitschaft die Dinge so zu lassen wie sie sind. Und in den Momenten in denen du wirklich ankommst zeigst du eine Präsenz die Menschen tief berührt. Diese Fähigkeit einfach da zu sein ohne Agenda – in einer Welt die immer getriebener wird – ist eines der wertvollsten Dinge die ein Mensch mitbringen kann.','Du bist da \u2013 k\u00f6rperlich, aufmerksam, zugewandt. Und gleichzeitig ist da ein Teil von dir der schwebt. Nicht weg. Nur nicht ganz angekommen.','Das Merkw\u00fcrdige daran ist dass es sich normal anf\u00fchlt. Du kennst diesen Zustand nicht als Abwesenheit \u2013 du kennst ihn als dich.','Irgendwann hat ein Teil von dir gelernt dass Ankommen riskant ist. Also hat er begonnen zu schweben. Pr\u00e4sent genug. Sicher genug.','Was das kostet merkst du manchmal erst wenn jemand anderes es benennt.'],mo:'Jemand der dir wichtig ist sagt: Ich vermisse dich. Und du bist gerade bei ihm.',se:'Einmal wirklich ankommen. Im eigenen K\u00f6rper. In einem Moment. Bei jemandem der wartet.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum die Abwesenheit manchmal genau dann am gr\u00f6\u00dften ist wenn du am n\u00e4chsten sein willst.'},{t:'Dein K\u00f6rper',h:'Wie das Schweben sich k\u00f6rperlich zeigt. Und was passiert wenn der Moment wirklich landet.'},{t:'Deine Beziehungen',h:'Warum Intensit\u00e4t dich wachh\u00e4lt \u2013 und Alltag das Driften zur\u00fcckbringt.'},{t:'Scham und Stolz',h:'"Ich bin kaputt" und "Ich brauche keine intensive Verbindung" \u2013 Schweben als Schutz.'}]},
+proving:{name:'The Proving',c:'#0F6E56',bg:'#E1F5EE',dl:'Einstimmung \u00b7 Liebe/Sexualit\u00e4t',tx:['Du gibst gerne. Das ist keine Ausrede. Die Freude wenn jemand sich freut wegen dir \u2013 die ist echt.','Aber hier ist was auch wahr ist: Du weißt wie man liebt. Nicht oberflächlich – wirklich. Die Fürsorge die du zeigst, die Aufmerksamkeit mit der du andere siehst, die Freude die du empfindest wenn jemand sich freut – das ist echt und das ist schön. Du bringst Wärme in Verbindungen die spürbar ist. Das Einzige was noch fehlt ist zu glauben dass das auch gilt wenn du nichts gibst. Dass du geliebt werden kannst nicht wegen dem was du tust – sondern wegen dem wer du bist.','Und dann ist da eine Frage die nachts manchmal lauter wird: W\u00fcrde er mich noch m\u00f6gen wenn ich aufh\u00f6re zu geben?','Du wei\u00dft die Antwort nicht. Das ist das Problem.','Wenn jemand dir sagt ich liebe dich, kommt kurz danach ein leiser Gedanke: Aber er liebt mich weil ich so bin f\u00fcr ihn. Nicht einfach so.','Das ersch\u00f6pft auf eine Weise die niemand sieht. Nicht weil du zu viel gibst. Sondern weil das Geben nie ganz reicht.'],mo:'Jemand sagt dir: Ich liebe dich nicht weil du so viel f\u00fcr mich tust. Ich liebe dich einfach. Und du kannst es nicht ganz glauben.',se:'Geliebt werden ohne Beweis. Einmal einfach genug sein.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum das Geben sich manchmal wie der einzige Weg anf\u00fchlt \u2013 und gleichzeitig nie ganz reicht.'},{t:'Dein K\u00f6rper',h:'Was passiert k\u00f6rperlich wenn jemand gibt ohne dass du etwas getan h\u00e4ttest.'},{t:'Deine Beziehungen',h:'Warum du den anziehst der viel nimmt \u2013 und was das \u00fcber die Frage sagt.'},{t:'Scham und Stolz',h:'"Ich bin nur wert wenn ich gebe" und "Ich sorge besser als alle" \u2013 eine \u00dcberzeugung.'}]},
+braced:{name:'The Braced',c:'#854F0B',bg:'#FAEEDA',dl:'Vertrauen \u00b7 Autonomie',tx:['Von au\u00dfen bist du jemand der wei\u00df was er will.','Aber hier ist was auch wahr ist: Du hast eine Klarheit und eine Direktheit die in einer Welt voller Ausweichen selten ist. Die Fähigkeit Standpunkte zu halten, klar zu sagen was du denkst – das ist eine echte Stärke. Menschen vertrauen dir weil du nicht sagst was sie hören wollen. Und die Tiefe die unter der Stärke liegt – die Fähigkeit zu fühlen in engen Momenten – ist keine Schwäche. Du kannst standhaft sein und tief sein gleichzeitig. Das ist selten. Und es ist genau das was echte Verbindung braucht.','Direkt. Manchmal unbequem direkt. Du sagst was du denkst. Du hast Meinungen und du vertrittst sie. Das ist real.','Und dann gibt es Momente in denen alles anders ist. Wenn ein Konflikt pers\u00f6nlich wird. Wenn die Emotion im Raum zu gro\u00df wird.','In diesen Momenten gibst du nach. Nicht weil du falsch lagst. Sondern weil da etwas in dir ist das sagt: Dieser Raum ist nicht sicher.','Du wei\u00dft manchmal nicht mehr genau wer du bist in engen Beziehungen. Die starke Version. Oder die andere. Beide sind wahr.'],mo:'Du hast in einem Streit nachgegeben \u2013 nicht weil du falsch lagst. Sondern weil die andere Person so aufgew\u00fchlt war dass es sich nicht mehr sicher angef\u00fchlt hat standzuhalten.',se:'Stark sein d\u00fcrfen und gleichzeitig nah sein d\u00fcrfen. Ohne dass beides sich ausschlie\u00dft.',ul:[{t:'Deine St\u00e4rke',h:'Was dieses Muster an Tiefe und Qualit\u00e4t in dir erzeugt hat \u2013 und warum es ein Geschenk ist.'},{t:'Die dritte Dimension',h:'Warum die St\u00e4rke nach au\u00dfen manchmal das Gegenteil von dem ist was innen passiert.'},{t:'Dein K\u00f6rper',h:'Nacken, Schultern, immer bereit \u2013 was der K\u00f6rper tr\u00e4gt der immer vorbereitet ist.'},{t:'Deine Beziehungen',h:'Warum Menschen eine Version kennen \u2013 und nicht wissen wie sie an die andere kommen.'},{t:'Scham und Stolz',h:'"Wenn sie mich kennen verliere ich Respekt" und "Ich bin stark" \u2013 beide sch\u00fctzen dieselbe Verletzung.'}]}
+};
+
+var Q=[
+{id:'K1',d:'K',b:'A',t:'Du kommst von einem langen Tag nach Hause. Jemand dem du nahestehst fragt: Wie war\'s?',o:['Ich erz\u00e4hle \u2013 da ist etwas das raus will.','Ich sage okay und lenke das Gespr\u00e4ch auf ihn.','Ich merke dass ich nicht wei\u00df wie ich anfangen soll.','Ich sage etwas Neutrales. Das Echte behalte ich f\u00fcr mich.'],s:[0,3,4,3]},
+{id:'K2',d:'K',b:'A',t:'Du bist in einer Gruppe von Menschen die du magst. Das Gespr\u00e4ch l\u00e4uft gut. Was ist am ehesten wahr?',o:['Ich bin dabei. Ich f\u00fchle mich wohl.','Ich beobachte mehr als ich mitmache \u2013 auch wenn es mir gef\u00e4llt.','Ich sp\u00fcre eine leichte Anspannung die schwer zu erkl\u00e4ren ist.','Ich denke schon manchmal daran wann ich wieder gehen kann.'],s:[0,3,4,4]},
+{id:'K3',d:'K',b:'A',t:'Jemand sagt dir: Ich mache mir Sorgen um dich. Dein erster innerer Impuls:',o:['Ich bin ber\u00fchrt. Ich lasse das zu.','Ich denke: Es ist alles okay, du musst dir keine Sorgen machen.','Ich f\u00fchle mich unwohl \u2013 als h\u00e4tte ich etwas falsch gemacht.','Ich frage mich was er damit bezweckt.'],s:[0,3,4,2]},
+{id:'K4',d:'K',b:'B',t:'Wenn jemand mich fragt wie es mir geht \u2013 wirklich fragt, nicht h\u00f6flichkeitshalber \u2013 brauche ich einen Moment. Nicht weil ich l\u00fcge. Sondern weil ich die Antwort erst suchen muss.'},
+{id:'K5',d:'K',b:'B',t:'Es gibt Momente in denen ich mitten unter Menschen bin und mich trotzdem sehr alleine f\u00fchle.'},
+{id:'K6',d:'K',b:'B',t:'Ich bin stolz darauf, dass mich nicht viel ersch\u00fcttert. Emotionen bringen mich selten aus der Ruhe.'},
+{id:'K7',d:'K',b:'B',t:'Manchmal bin ich mitten in einem Gespr\u00e4ch das eigentlich gut l\u00e4uft \u2013 und merke dass ein Teil von mir schon woanders ist. Nicht weil es langweilig ist. Einfach weg.'},
+{id:'K8',d:'K',b:'B',t:'Ich erkl\u00e4re mir Dinge lieber rational als sie zu f\u00fchlen. Das f\u00fchlt sich sicherer an.'},
+{id:'K9',d:'K',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Ich bin jemand der gut mit anderen in Kontakt ist.','Ich bin jemand der lieber beobachtet als mittendrin ist.'],s:[0,2]},
+{id:'K10',d:'K',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Wenn etwas mich bewegt, zeige ich das meistens.','Was mich wirklich bewegt, behalte ich meist f\u00fcr mich.'],s:[0,2]},
+{id:'K11',d:'K',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Ich f\u00fchle mich in meinem K\u00f6rper grunds\u00e4tzlich zu Hause.','Ich lebe mehr im Kopf als im K\u00f6rper \u2013 das ist einfach wie ich bin.'],s:[0,2]},
+{id:'K12',d:'K',b:'D',t:'Wenn ich unter Stress stehe, merke ich es zuerst im K\u00f6rper \u2013 aber ich reagiere oft erst wenn es schon zu sp\u00e4t ist.'},
+{id:'K13',d:'K',b:'D',t:'Es gibt Situationen in denen ich k\u00f6rperlich anwesend bin \u2013 aber das Gef\u00fchl habe dass ich nicht ganz darin lande. Als w\u00fcrde der Moment an mir vorbeigleiten.'},
+{id:'ZF1',d:'K',b:'B',t:'Manchmal bin ich bei jemandem dem ich wichtig bin \u2013 und merke erst hinterher dass ich nicht wirklich da war. Nicht weil ich weg wollte. Es ist einfach passiert.'},
+{id:'E1',d:'E',b:'A',t:'Jemand dem du wichtig bist fragt: Was brauchst du gerade von mir? Was passiert zuerst?',o:['Ich wei\u00df es sofort. Und sage es.','Ich sage Ach, nichts \u2013 und meine es halb ernst.','Ich frage ihn, wie es ihm geht.','Ich merke dass ich es nicht wei\u00df. Das f\u00fchlt sich seltsam an.'],s:[0,3,3,4]},
+{id:'E2',d:'E',b:'A',t:'Du hast etwas f\u00fcr dich begonnen \u2013 ein Vorhaben das wirklich dir geh\u00f6rt. Nach einer Weile l\u00e4sst die Energie nach.',o:['Ich bleibe dran \u2013 auch wenn es z\u00e4her wird.','Irgendwann braucht jemand etwas. Und dann bin ich weg vom eigenen Thema.','Der Anfang ist das Sch\u00f6nste. Danach f\u00fchlt es sich nicht mehr so meins an.','Ich frage mich ob ich das \u00fcberhaupt verdiene \u2013 so viel Raum f\u00fcr mich.'],s:[0,3,3,4]},
+{id:'E3',d:'E',b:'A',t:'Nach einem langen Tag f\u00fcr andere hast du endlich Zeit f\u00fcr dich. Was passiert?',o:['Ich genie\u00dfe es. Ich wei\u00df was ich jetzt brauche.','Ich f\u00fchle mich leer \u2013 der Akku ist leer aber ich wei\u00df nicht womit ich ihn laden soll.','Ich merke dass jemand vielleicht noch etwas braucht \u2013 und gehe dem nach.','Ich bin ersch\u00f6pft aber komme nicht wirklich zur Ruhe.'],s:[0,4,3,4]},
+{id:'E4',d:'E',b:'B',t:'Wenn jemand etwas Nettes f\u00fcr mich tut \u2013 ohne dass ich darum gebeten habe \u2013 f\u00fchlt sich das seltsam an. Fast unbehaglich.'},
+{id:'E5',d:'E',b:'B',t:'Ich f\u00fchle mich am stabilsten wenn jemand mich braucht.'},
+{id:'E6',d:'E',b:'B',t:'Es gibt eine Ersch\u00f6pfung in mir die nicht mit Schlafen weggeht. Als w\u00e4re ich m\u00fcde von etwas das ich nicht ganz benennen kann.'},
+{id:'E7',d:'E',b:'B',t:'Ich tue viel f\u00fcr andere \u2013 aber ob ich das aus echtem Wollen tue oder weil ich es nicht lassen kann, das wei\u00df ich manchmal selbst nicht genau.'},
+{id:'E8',d:'E',b:'B',t:'Wenn ich ehrlich bin: Manchmal gebe ich nicht nur aus Gro\u00dfz\u00fcgigkeit. Sondern weil ich hoffe dass es irgendwann zur\u00fcckkommt.'},
+{id:'E9',d:'E',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Ich bin jemand der gut f\u00fcr andere sorgen kann.','Ich bin jemand der gut wei\u00df was er selbst braucht.'],s:[2,0]},
+{id:'E10',d:'E',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Wenn ich lange nichts von jemandem geh\u00f6rt habe, gehe ich davon aus dass er besch\u00e4ftigt ist.','Wenn ich lange nichts von jemandem geh\u00f6rt habe, frage ich mich ob ich etwas falsch gemacht habe.'],s:[0,2]},
+{id:'E11',d:'E',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Mein Wert in einer Beziehung h\u00e4ngt nicht davon ab was ich f\u00fcr jemanden tue.','Wenn ich f\u00fcr eine Weile nichts f\u00fcr jemanden tue, frage ich mich manchmal ob er mich noch genauso sch\u00e4tzt.'],s:[0,2]},
+{id:'E12',d:'E',b:'D',t:'Mein K\u00f6rper zeigt mir oft schon lange dass ich zu viel gegeben habe \u2013 bevor mein Kopf es wahrhaben will.'},
+{id:'ZF3',d:'E',b:'B',t:'Wenn jemand mir sagt dass er mich mag \u2013 ohne dass ich vorher etwas f\u00fcr ihn getan h\u00e4tte \u2013 f\u00fchlt sich das seltsam an. Fast unverdient.'},
+{id:'ZF4',d:'E',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Ich gebe weil es mir Freude macht \u2013 unabh\u00e4ngig davon was zur\u00fcckkommt.','Ich gebe auch weil ich manchmal nicht sicher bin ob ich ohne das Geben gleich gemocht w\u00fcrde.'],s:[0,2]},
+{id:'V1',d:'V',b:'A',t:'Jemand bietet dir Hilfe an \u2013 spontan, ohne dass du gefragt h\u00e4ttest. Dein erster innerer Impuls:',o:['Ich nehme es dankbar an.','Ich sage Danke \u2013 aber ich mache es dann lieber selbst.','Ich frage mich was er damit bezweckt.','Ich f\u00fchle mich unwohl. Als w\u00fcrde ich jetzt etwas schulden.'],s:[0,3,4,3]},
+{id:'V2',d:'V',b:'A',t:'Du bist in einem Konflikt mit jemandem dem du wichtig bist. Er gibt nach und entschuldigt sich. Was passiert in dir?',o:['Ich bin erleichtert. Ich lasse es zu.','Ich nehme die Entschuldigung an \u2013 aber ein Teil von mir bleibt wachsam.','Ich frage mich ob es wirklich so gemeint ist.','Ich denke: Das n\u00e4chste Mal werde ich vorsichtiger sein.'],s:[0,3,3,4]},
+{id:'V3',d:'V',b:'A',t:'Du hast ein schwieriges Thema das dich wirklich besch\u00e4ftigt. Jemand fragt nach. Was tust du?',o:['Ich erz\u00e4hle es. Es tut gut geteilt zu werden.','Ich erz\u00e4hle eine Version davon \u2013 die die ich zeigen kann.','Ich sage dass alles okay ist.','Ich wechsle das Thema.'],s:[0,3,3,4]},
+{id:'V4',d:'V',b:'B',t:'Ich bin nie ganz entspannt in Gesellschaft \u2013 auch wenn nichts passiert und ich die Menschen mag. Irgendwo l\u00e4uft immer ein leiser Scan.'},
+{id:'V5',d:'V',b:'B',t:'Wenn jemand f\u00fcr mich da ist in einem schwierigen Moment \u2013 wirklich da ist, nicht nur hilft \u2013 f\u00fchle ich mich dabei manchmal seltsam unbehaglich. Als w\u00e4re das nicht f\u00fcr mich bestimmt.'},
+{id:'V6',d:'V',b:'B',t:'Wenn jemand mir sehr nahekommt \u2013 emotional oder k\u00f6rperlich \u2013 sp\u00fcre ich manchmal den Impuls mich zur\u00fcckzuziehen. Auch wenn ich ihn mag.'},
+{id:'V7',d:'V',b:'B',t:'Ich habe manchmal das Gef\u00fchl dass wenn ich wirklich zeige wer ich bin, das gegen mich verwendet werden k\u00f6nnte.'},
+{id:'V8',d:'V',b:'B',t:'Es f\u00e4llt mir leicht Menschen zu durchschauen \u2013 ihre Motive, ihre Schw\u00e4chen, was sie wirklich wollen.'},
+{id:'V9',d:'V',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Wenn ich merke dass ich jemanden wirklich brauche, f\u00fchlt sich das f\u00fcr mich okay an.','Wenn ich merke dass ich jemanden wirklich brauche, ist mein erster Impuls das zu \u00fcberspielen.'],s:[0,2]},
+{id:'V10',d:'V',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Wenn etwas schiefläuft, kann ich gut um Hilfe bitten.','Wenn etwas schiefläuft, l\u00f6se ich es lieber alleine.'],s:[0,2]},
+{id:'V11',d:'V',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Ich glaube grunds\u00e4tzlich dass Menschen gute Absichten haben.','Ich glaube grunds\u00e4tzlich dass man aufpassen muss \u2013 auch bei Menschen die man mag.'],s:[0,2]},
+{id:'V12',d:'V',b:'D',t:'Ich merke Anspannung in meinem K\u00f6rper oft erst wenn sie sehr gro\u00df ist \u2013 vorher filtere ich sie einfach weg.'},
+{id:'V13',d:'V',b:'D',t:'In Momenten in denen ich eigentlich entspannt sein k\u00f6nnte \u2013 ist da trotzdem eine leichte innere Anspannung. Als w\u00e4re ein Teil von mir auf der Hut.'},
+{id:'ZF5',d:'V',b:'B',t:'Ich kann in Diskussionen \u00fcber Sachthemen gut meinen Standpunkt halten \u2013 aber wenn ein Konflikt pers\u00f6nlich wird und jemand wirklich aufgew\u00fchlt ist, gebe ich manchmal nach auch wenn ich wei\u00df dass ich recht habe.'},
+{id:'A1',d:'A',b:'A',t:'Jemand bittet dich um etwas das du eigentlich nicht tun willst. Was passiert am wahrscheinlichsten?',o:['Ich sage Nein \u2013 freundlich aber klar.','Ich sage Ja \u2013 und \u00e4rgere mich sp\u00e4ter innerlich.','Ich sage vielleicht oder sp\u00e4ter \u2013 und hoffe dass es sich erledigt.','Ich sage Ja, tue es aber so halbherzig dass die andere Person irgendwann selbst aufgibt.'],s:[0,4,3,4]},
+{id:'A2',d:'A',b:'A',t:'Du hast eine eigene Meinung \u2013 und jemand in der Runde hat eine deutlich andere. Was tust du?',o:['Ich sage meine Meinung \u2013 direkt und respektvoll.','Ich sage meine Meinung \u2013 aber so abgemildert dass kaum noch etwas davon \u00fcbrig ist.','Ich sage nichts. Der Konflikt ist es nicht wert.','Ich stimme zu. Und denke mir meinen Teil.'],s:[0,3,3,4]},
+{id:'A3',d:'A',b:'A',t:'Du hast eine Aufgabe die du erledigen musst \u2013 und innerlich keine Lust darauf. Was passiert?',o:['Ich mache sie. Manchmal einfach weil sie getan werden muss.','Ich schiebe sie auf \u2013 und setze mich dann selbst massiv unter Druck.','Ich fange an, h\u00f6re auf, fange wieder an \u2013 und komme kaum vorw\u00e4rts.','Ich erledige sie \u2013 aber mit einem Gef\u00fchl von innerem Widerstand den ich nicht erkl\u00e4re.'],s:[0,4,4,3]},
+{id:'A4',d:'A',b:'B',t:'Ich sage oft Ja \u2013 und meine innerlich Nein. Das passiert manchmal so automatisch dass ich es erst hinterher merke.'},
+{id:'A5',d:'A',b:'B',t:'Ich setze mich selbst unter enormen Druck \u2013 aber erlebe diesen Druck oft als von au\u00dfen kommend.'},
+{id:'A6',d:'A',b:'B',t:'Ich gr\u00fcbele nach sozialen Situationen \u2013 habe ich etwas Falsches gesagt? Habe ich jemanden verletzt?'},
+{id:'A7',d:'A',b:'B',t:'Ich bin freundlich und angepasst nach au\u00dfen \u2013 aber innen gibt es manchmal einen stillen Groll den ich kaum zeige.'},
+{id:'A8',d:'A',b:'B',t:'N\u00e4he f\u00fchlt sich manchmal gut an \u2013 und gleichzeitig wie eine Falle die sich langsam schlie\u00dft.'},
+{id:'A9',d:'A',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Wenn mir etwas wichtig ist, sage ich das meistens direkt.','Wenn mir etwas wichtig ist, w\u00e4ge ich oft ab ob der Moment passt \u2013 und sage es manchmal gar nicht.'],s:[0,2]},
+{id:'A10',d:'A',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Wenn mir etwas nicht passt, spreche ich es direkt an.','Wenn mir etwas nicht passt, warte ich ab oder ziehe mich zur\u00fcck.'],s:[0,2]},
+{id:'A11',d:'A',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Ich bin jemand der andere selten entt\u00e4uscht.','Ich bin jemand der gut mit Entt\u00e4uschungen anderer umgehen kann.'],s:[2,0]},
+{id:'A12',d:'A',b:'D',t:'Ich sp\u00fcre k\u00f6rperliche Anspannung besonders in Nacken, Schultern oder R\u00fccken \u2013 oft ohne klaren Grund.'},
+{id:'A13',d:'A',b:'D',t:'Wenn ich etwas tun soll das ich nicht will \u2013 und es trotzdem tue \u2013 sp\u00fcre ich das k\u00f6rperlich. Ein leichtes Zusammenziehen, ein flacheres Atmen.'},
+{id:'ZF6',d:'A',b:'A',t:'Du bist in einem Streit mit jemandem dem du wichtig bist. Du wei\u00dft dass du recht hast. Die andere Person wird sehr emotional. Was passiert?',o:['Ich bleibe bei meiner Position \u2013 auch wenn es ihr schwer f\u00e4llt.','Ich halte zun\u00e4chst meinen Standpunkt \u2013 aber wenn die Emotion zu gro\u00df wird, lenke ich ein.','Ich weiche meistens fr\u00fch aus bevor der Streit so weit eskaliert.','Ich stimme zu \u2013 auch wenn ich innerlich anderer Meinung bin.'],s:[0,4,3,3]},
+{id:'L1',d:'L',b:'A',t:'Du merkst dass du jemanden wirklich magst \u2013 mehr als du erwartet h\u00e4ttest. Was passiert in dir?',o:['Ich freue mich. Ich lasse das zu.','Ich freue mich \u2013 und werde gleichzeitig vorsichtiger.','Ich denke sofort: Was wenn er mich nicht genauso mag?','Ich merke dass ich anfange Abstand zu halten. Unbewusst, aber sp\u00fcrbar.'],s:[0,3,4,3]},
+{id:'L2',d:'L',b:'A',t:'Eine Beziehung die gut begonnen hat wird tiefer \u2013 echter, n\u00e4her, vertrauter. Was ver\u00e4ndert sich bei dir?',o:['Es wird sch\u00f6ner. Tiefe ist das was ich will.','Ich merke dass die Anziehung nachl\u00e4sst \u2013 obwohl sich sonst nichts ver\u00e4ndert hat.','Ich werde kritischer. Kleinigkeiten st\u00f6ren mich die vorher egal waren.','Ich f\u00fchle mich unter Druck \u2013 als m\u00fcsste ich jetzt etwas sein das ich nicht bin.'],s:[0,4,3,4]},
+{id:'L3',d:'L',b:'A',t:'Jemand macht dir ein echtes Kompliment \u2013 nicht \u00fcber was du getan hast, sondern \u00fcber wer du bist.',o:['Ich nehme es an. Es ber\u00fchrt mich.','Ich sage Danke \u2013 aber glaube es nicht wirklich.','Ich denke: Er kennt mich ja noch nicht richtig.','Ich mache das Kompliment kleiner oder lenke ab.'],s:[0,3,4,3]},
+{id:'L4',d:'L',b:'B',t:'Ich habe manchmal das Gef\u00fchl dass ich geliebt werde weil ich etwas leiste \u2013 nicht weil ich ich bin.'},
+{id:'L5',d:'L',b:'B',t:'Wenn eine Beziehung tiefer wird, verliere ich manchmal das sexuelle Interesse \u2013 oder das emotionale. Selten beides gleichzeitig.'},
+{id:'L6',d:'L',b:'B',t:'Ich bin sehr selbstkritisch was mein Aussehen oder meine Leistung angeht \u2013 auch wenn andere mir sagen dass ich gut bin.'},
+{id:'L7',d:'L',b:'B',t:'Ich gehe lieber zuerst als zu warten bis jemand anderes geht.'},
+{id:'L8',d:'L',b:'B',t:'Es gibt Momente in denen jemand mir sagt dass er mich liebt \u2013 und ich es annehme, aber nicht ganz glaube. Als w\u00fcrde es mich nicht ganz erreichen.'},
+{id:'L9',d:'L',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Ich bin jemand der sich gut auf andere einlassen kann.','Ich bin jemand der eine gewisse Distanz braucht \u2013 auch in engen Beziehungen.'],s:[0,2]},
+{id:'L10',d:'L',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Ich f\u00fchle mich grunds\u00e4tzlich liebenswert \u2013 so wie ich bin.','Ich habe manchmal das Gef\u00fchl dass ich es mir verdienen muss geliebt zu werden.'],s:[0,2]},
+{id:'L11',d:'L',b:'C',t:'Welcher Satz beschreibt dich besser?',f:['Emotionen zu zeigen f\u00fchlt sich f\u00fcr mich nat\u00fcrlich an.','Emotionen zu zeigen kostet mich etwas \u2013 ich tue es selten spontan.'],s:[0,2]},
+{id:'L12',d:'L',b:'D',t:'Es gibt Momente in denen ich k\u00f6rperlich nah bei jemandem bin \u2013 und trotzdem nicht ganz da bin. Als w\u00fcrde ein Teil von mir Abstand halten.'},
+{id:'L13',d:'L',b:'D',t:'Wenn jemand mir k\u00f6rperlich sehr nah ist dem ich auch emotional vertraue \u2013 sp\u00fcre ich manchmal eine leichte Anspannung statt Entspannung. Als w\u00e4re das Beides-gleichzeitig zu viel.'},
+{id:'ZF2',d:'L',b:'B',t:'In k\u00f6rperlicher N\u00e4he passiert manchmal etwas Eigenartiges: Ich bin dabei \u2013 und gleichzeitig irgendwie nicht. Nicht weit weg. Nur einen halben Schritt daneben.'}
+];
+
+var ORDER=[];
+var dg={K:[],E:[],V:[],A:[],L:[]};
+Q.forEach(function(q,i){dg[q.d].push(i);});
+var ml=Math.max(dg.K.length,dg.E.length,dg.V.length,dg.A.length,dg.L.length);
+for(var i=0;i<ml;i++){
+  ['K','E','V','A','L'].forEach(function(d){if(dg[d][i]!==undefined)ORDER.push(dg[d][i]);});
+}
+
+var cur=0,ans={},curProfile='';
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  document.getElementById('s-'+id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function render(){
+  var qi=ORDER[cur],q=Q[qi],total=Q.length;
+  // Show faster progress - front-loaded so user feels momentum
+  var rawPct = cur/total;
+  var displayPct = Math.round(Math.sqrt(rawPct) * 100);
+  document.getElementById('pfill').style.width=displayPct+'%';
+  // Block labels
+  var blockDims=['K','E','V','A','L'];
+  var q=Q[ORDER[cur]];
+  var curDim=q?q.d:'K';
+  var blockIdx=blockDims.indexOf(curDim);
+  if(blockIdx<0)blockIdx=0;
+
+  for(var bi=0;bi<5;bi++){
+    var dot=document.getElementById('bd-'+bi);
+    if(!dot)continue;
+    if(bi<blockIdx){dot.className='block-dot done';}
+    else if(bi===blockIdx){dot.className='block-dot active';}
+    else{dot.className='block-dot';}
+  }
+  // progress handled by block labels
+  var h='';
+  if(q.b==='B'||q.b==='D'){
+    h='<p class="qt">'+q.t+'</p>';
+    h+='<div class="slabels"><span class="slabel">trifft gar nicht zu</span><span class="slabel">trifft v\u00f6llig zu</span></div>';
+    h+='<div class="sdots">';
+    for(var v=1;v<=5;v++)h+='<div class="dot'+(ans[q.id]===v?' sel':'')+'" data-a="s" data-id="'+q.id+'" data-v="'+v+'">'+v+'</div>';
+    h+='</div>';
+  } else if(q.f){
+    h='<p class="qt">'+q.t+'</p><div class="forced">';
+    for(var i=0;i<q.f.length;i++)h+='<div class="fopt'+(ans[q.id]===i?' sel':'')+'" data-a="f" data-id="'+q.id+'" data-v="'+i+'"><p class="ft">'+q.f[i]+'</p></div>';
+    h+='</div>';
+  } else {
+    h='<p class="qt">'+q.t+'</p><div class="opts">';
+    for(var i=0;i<q.o.length;i++)h+='<div class="opt'+(ans[q.id]===i?' sel':'')+'" data-a="o" data-id="'+q.id+'" data-v="'+i+'"><span class="ot">'+q.o[i]+'</span></div>';
+    h+='</div>';
+  }
+  document.getElementById('qcontent').innerHTML=h;
+  document.getElementById('btn-next').className='nnx'+(ans[q.id]!==undefined?' rdy':'');
+  document.getElementById('btn-back').style.visibility=cur===0?'hidden':'visible';
+}
+
+function calcScores(){
+  var raw={K:0,E:0,V:0,A:0,L:0};
+  Q.forEach(function(q){
+    var a=ans[q.id];
+    if(a===undefined)return;
+    raw[q.d]+=(q.b==='B'||q.b==='D')?a:(q.s?q.s[a]||0:0);
+  });
+  var pct={};
+  Object.keys(raw).forEach(function(d){pct[d]=Math.round((raw[d]/DM[d])*100);});
+  return pct;
+}
+
+function getProfile(pct){
+  var sorted=Object.entries(pct).sort(function(a,b){return b[1]-a[1];});
+  var top=sorted[0][0],sec=sorted[1][0];
+  if(top==='V'&&pct.V>=75&&(pct.V-sorted[1][1])>=15)return 'sentinel';
+  var map={KE:'lucid',KV:'composed',EE:'available',EV:'giving',VV:'sentinel',VL:'flinch',AE:'willing',AL:'almost',LA:'driven',LK:'witness',KL:'floating',EL:'proving',VA:'braced'};
+  return map[top+sec]||map[sec+top]||'almost';
+}
+
+function showResult(){
+  var pct=calcScores(),pk=getProfile(pct),p=P[pk];
+  var sorted=Object.entries(pct).sort(function(a,b){return b[1]-a[1];});
+  var bars='';
+  sorted.forEach(function(e){
+    bars+='<div class="br"><span class="brl">'+DL[e[0]]+'</span><div class="brt"><div class="brf" id="bf-'+e[0]+'" style="background:'+DC[e[0]]+'"></div></div><span class="brp">'+e[1]+'%</span></div>';
+  });
+  var txts=p.tx.filter(function(t){return t.indexOf('Aber hier ist was auch wahr ist')!==0;}).map(function(t){return '<p class="pt2">'+t+'</p>';}).join('');
+  var uis=p.ul.map(function(u){return '<div class="ui"><div><p class="uit">'+u.t+'</p><p class="uih">'+u.h+'</p></div><svg class="lico" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg></div>';}).join('');
+  document.getElementById('rcontent').innerHTML='<p class="rl">Dein Profil</p><h2 class="rn" style="color:'+p.c+'">'+p.name+'</h2><p class="rd">'+p.dl+'</p><div class="bars">'+bars+'</div>'+txts+'<div class="mc"><p class="mlbl">Kernmoment</p><p class="mtxt">'+p.mo+'</p></div><div class="mc" style="margin-top:8px"><p class="mlbl">Verborgene Sehnsucht</p><p class="mtxt">'+p.se+'</p></div><div class="udiv"></div><p class="ul2">Was der vollst\u00e4ndige Report noch enth\u00e4lt</p><div class="uis">'+uis+'</div><button class="cbtn" style="background:'+p.c+'" id="cta-btn">Vollst\u00e4ndigen Report lesen &#x2192;</button><p class="cs">Für den Pilottest kostenlos</p><p style="font-size:11px;color:var(--t3);text-align:center;margin-top:8px">Bitte mach einen Screenshot deines Ergebnisses ↓</p><button id="share-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:.5px solid var(--bd);border-radius:20px;padding:14px;font-size:14px;color:var(--t);cursor:pointer;margin-top:12px;-webkit-appearance:none"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>Mit Freunden teilen</button><p style="font-size:13px;color:var(--t2);text-align:center;margin-top:16px">Von <a href="z_about.html" style="color:var(--acc);text-decoration:none;font-weight:500">Marcel Braun</a> · NARM Coach</p><button onclick=\'doShare()\' style=\'display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:.5px solid var(--bd);border-radius:20px;padding:14px;font-size:14px;color:var(--t);cursor:pointer;margin-top:10px;touch-action:manipulation;-webkit-appearance:none\'>Ergebnis teilen</button>';
+  curProfile=pk;
+  show('result');
+  setTimeout(function(){
+    sorted.forEach(function(e){var el=document.getElementById('bf-'+e[0]);if(el)el.style.width=e[1]+'%';});
+  },150);
+}
+
+var REPORTS={
+lucid:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du bist oft der klarste Kopf im Raum.',
+    'Das ist keine \u00dcbertreibung. Du siehst was andere nicht sehen. Du h\u00f6rst was zwischen den Zeilen steht. Du analysierst Situationen bevor andere sie \u00fcberhaupt wahrgenommen haben. Diese Klarheit ist real \u2013 sie ist eine deiner st\u00e4rksten Qualit\u00e4ten.',
+    'Und sie hat einen blinden Fleck.',
+    'Wenn jemand dich fragt wie es dir geht \u2013 nicht h\u00f6flichkeitshalber, sondern wirklich \u2013 musst du kurz innehalten. Nicht weil du die Antwort verbirgst. Sondern weil du sie nicht sofort findest. Das Innere ist weniger klar als das \u00c4u\u00dfere. Als w\u00e4re da ein Raum den du selten betrittst.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Autonomie',paras:[
+    'Hier liegt eine Spannung die das Profil erst vollst\u00e4ndig macht.',
+    'Du wei\u00dft oft nicht was du willst \u2013 aber wenn jemand es f\u00fcr dich entscheiden will, wei\u00dft du es pl\u00f6tzlich sehr genau: nicht das.',
+    'Das ist Autonomie als Abwehrreflex. Nicht als gelebte Freiheit. Solange niemand an dein Inneres fasst, ist die Stille ertr\u00e4glich. Aber wenn jemand anf\u00e4ngt Erwartungen zu haben, Richtungen vorzugeben, dich in eine Form zu bringen \u2013 dann regt sich etwas. Ein stiller Widerstand. Ein Nein das nicht ausgesprochen wird aber da ist.',
+    'Das macht Beziehungen kompliziert auf eine bestimmte Weise: Du willst N\u00e4he. Aber du willst nicht geformt werden. Und weil du beides gleichzeitig willst und beides gleichzeitig f\u00fcrchtest, bewegt sich oft wenig. Du beobachtest. Du analysierst. Du verstehst alles \u2013 und handelst manchmal trotzdem nicht.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Du lebst viel im Kopf. Das ist nicht Einbildung \u2013 das ist k\u00f6rperlich sichtbar.',
+    'Dein Atem ist oft flach. Nicht weil du krank bist \u2013 weil der Brustraum schon lange nicht mehr voll atmet. Die Energie konzentriert sich nach oben: Kopf, Schultern, Augen. Der untere Teil des K\u00f6rpers \u2013 Bauch, Beine, der Boden unter dir \u2013 ist weniger pr\u00e4sent.',
+    'Das f\u00fchlt sich normal an weil es so lange so ist. Aber manchmal \u2013 in Momenten der Stille, wenn nichts ablenkt \u2013 gibt es ein leises Gef\u00fchl als w\u00fcrde da unten etwas warten. Etwas das Raum h\u00e4tte wenn du einatmest.',
+    'K\u00f6rperliche Empfindungen zu benennen f\u00e4llt dir schwerer als Gedanken zu benennen. "Ich denke..." kommt leicht. "Ich f\u00fchle k\u00f6rperlich..." erfordert ein Innehalten das sich fast fremd anf\u00fchlt.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Du bist oft jemand dem andere viel erz\u00e4hlen.',
+    'Das hat Gr\u00fcnde: Du h\u00f6rst gut zu. Du urteilst nicht schnell. Du kannst zuh\u00f6ren ohne sofort zu l\u00f6sen. Das ist wertvoll \u2013 und es hat einen Preis. Weil in dieser Konstellation du fast nie derjenige bist, der erz\u00e4hlt. Der gefragt wird. Der im Mittelpunkt steht.',
+    'Nicht weil niemand fragen w\u00fcrde. Sondern weil du dich so eingerichtet hast dass die Frage kaum kommt. Du hast die Dynamik subtil gestaltet: andere reden, du h\u00f6rst zu, alle f\u00fchlen sich gut. Und du bist dabei \u2013 aber irgendwie au\u00dfen.',
+    'N\u00e4he entsteht f\u00fcr dich wenn sie langsam kommt. Wenn niemand zu viel erwartet. Wenn du das Tempo bestimmen kannst. Schnelle Intimit\u00e4t, tiefe erste Gespr\u00e4che, Menschen die sofort alles wissen wollen \u2013 das macht dich nicht offen. Das macht dich kleiner.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite dieses Profils ist leise. Fast unh\u00f6rbar.',
+    'Sie sagt nicht: ich bin schlecht. Sie sagt: ich wei\u00df nicht was ich brauche. Und wer nicht wei\u00df was er braucht hat es wahrscheinlich nicht verdient. Diese \u00dcberzeugung sitzt tief. Sie erkl\u00e4rt warum Komplimente nicht landen, warum F\u00fcrsorge sich seltsam anf\u00fchlt, warum es leichter ist zu geben als zu empfangen.',
+    'Die Stolzseite ist die Klarheit. Das Analysieren. Das Verstehen. Ich brauche niemanden weil ich alles selbst durchdenken kann. Das ist eine echte St\u00e4rke \u2013 und gleichzeitig der Abstand der verhindert dass jemand wirklich nah kommt.',
+    'Beide Seiten sch\u00fctzen dasselbe: das Wissen dass deine Bed\u00fcrfnisse irgendwann nicht sicher waren. Die Schamseite macht sie unsichtbar. Die Stolzseite macht sie unn\u00f6tig.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Es gibt einen Unterschied zwischen dem Verstehen von etwas und dem Erleben von etwas.',
+    'Du verstehst vieles. Das ist deine St\u00e4rke. Aber es gibt Dinge die sich nicht verstehen lassen \u2013 die sich nur f\u00fchlen lassen.',
+    'Was w\u00e4re eine Sache \u2013 nur eine \u2013 die du heute nicht analysieren w\u00fcrdest. Sondern einfach sp\u00fcren?',
+  ]},
+],
+composed:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du hast eine Version entwickelt die sehr gut funktioniert.',
+    'Sie ist kompetent. Sie ist ruhig unter Druck. Sie wei\u00df was sie tut. Sie zeigt nicht zu viel. Diese Version hat dich durch vieles gebracht \u2013 durch schwierige Phasen, durch Krisen, durch Momente in denen andere zusammengebrochen sind und du nicht.',
+    'Was du wei\u00dft und selten sagst: Diese Version bist du nicht ganz.',
+    'Es gibt eine Ebene darunter. Nicht dramatisch, nicht zerbrochen \u2013 aber echter. Weniger gefasst. Weniger sicher. Manchmal m\u00fcde. Manchmal einsam auf eine Art die schwer zu benennen ist, weil von au\u00dfen alles gut aussieht.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Liebe/Sexualit\u00e4t',paras:[
+    'Das Thema Liebe ist f\u00fcr dieses Profil besonders komplex.',
+    'Du willst geliebt werden \u2013 das ist wahr. Aber echte Liebe erfordert Sichtbarkeit. Und Sichtbarkeit erfordert dass jemand die Version durchdringt und das darunter sieht. Und genau das \u2013 das Gesehen-werden unter der Oberfl\u00e4che \u2013 ist das was am bedrohlichsten ist.',
+    'Also passiert etwas Seltsames: Du ziehst Menschen an die dich bewundern. Die die Version m\u00f6gen. Die nicht zu nah fragen. Und gleichzeitig sehnst du dich nach jemandem der die Version gar nicht so interessant findet \u2013 sondern fragt: Wer bist du wenn du nicht performst?',
+    'Diese Frage macht dich gleichzeitig hoffen und weglaufen.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Dein K\u00f6rper tr\u00e4gt die Version mit.',
+    'Aufrechte Haltung. Kontrollierte Atmung. Wenig unkontrollierte Bewegung. Du nimmst wenig Raum ein \u2013 nicht weil du klein bist, sondern weil Raum einnehmen bedeutet sichtbar zu sein. Und sichtbar sein ist riskant.',
+    'Die Anspannung die du tr\u00e4gst sitzt meistens im Oberk\u00f6rper. Schultern, Nacken, Kiefer. Orte an denen Kontrolle sich k\u00f6rperlich festsetzt. Manchmal wachst du morgens auf und merkst dass du die ganze Nacht angespannt warst.',
+    'Entspannung \u2013 wirkliche Entspannung \u2013 gibt es fast nur alleine. Wenn niemand zuschaut. Wenn die Version nicht gebraucht wird.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Es gibt eine Dynamik die sich wiederholt: Du wirst gebraucht, aber nicht wirklich gesehen.',
+    'Menschen kommen zu dir wenn sie Hilfe brauchen. Wenn sie Rat brauchen. Wenn sie jemanden brauchen der ruhig bleibt wenn sie es nicht k\u00f6nnen. Du bist gut in dieser Rolle. Und du hast sie so lange gespielt dass viele Menschen in deinem Leben gar nicht wissen dass es eine Rolle ist.',
+    'Was dabei selten passiert: dass jemand fragt wie es dir geht. Wirklich fragt. Und dann wartet bis du wirklich antwortest.',
+    'Du hast das auch nie eingefordert. Weil Einfordern Bed\u00fcrfnis zeigen bedeutet. Und Bed\u00fcrfnis zeigen ist riskant.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Wenn ich zeige wie es mir wirklich geht, ist das zu viel. Zu schwach. Zu wenig von dem was die anderen von mir erwarten.',
+    'Die Stolzseite: Ich brauche niemanden. Ich bin der Fels. Ich komme durch was auch immer kommt.',
+    'Beide sind wahr. Beide sch\u00fctzen dasselbe: die Verletzung die irgendwann entstanden ist als du jemandem vertraut hast und das ein Fehler war.',
+    'Die Schamseite macht dich unsichtbar bevor jemand entscheiden kann was er mit dem Echten anf\u00e4ngt. Die Stolzseite macht dich unverwundbar bevor jemand eine Schw\u00e4che findet.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Du tr\u00e4gst viel. Das ist real und das ist stark.',
+    'Aber St\u00e4rke die nie ablegen kann ist irgendwann keine St\u00e4rke mehr \u2013 sie ist eine Pflicht.',
+    'Wem hast du zuletzt erlaubt, etwas von dir zu tragen?',
+  ]},
+],
+available:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du bist fast immer da wenn jemand etwas braucht.',
+    'Das ist keine \u00dcbertreibung. Du h\u00f6rst auf Signale die andere \u00fcbersehen. Du merkst wenn jemand einen schwierigen Tag hat bevor er es sagt. Du bist der erste der anruft, der fragt, der Zeit findet auch wenn er eigentlich keine hat.',
+    'Und hinterher \u2013 wenn der Anruf vorbei ist, wenn der schwierige Moment bei dem anderen besser ist \u2013 bist du manchmal ein bisschen leerer als vorher. Nicht immer. Aber \u00f6fter als du zugibst.',
+    'Das ist das Muster das dieses Profil definiert: Geben ist leichter als Nehmen. F\u00fcr andere da sein ist vertrauter als f\u00fcr sich selbst da zu sein. Und das Nein \u2013 das klare, einfache, unentschuldigte Nein \u2013 f\u00fchlt sich manchmal an wie etwas das du erst \u00fcbersetzen musst bevor du es sagst. Wenn du es \u00fcberhaupt sagst.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Vertrauen',paras:[
+    'Hier liegt eine Schicht die das Muster tiefer erkl\u00e4rt.',
+    'Das Geben ist nicht nur Angst vor Ablehnung. Es ist auch Kontrolle.',
+    'Wer gibt, bestimmt die Beziehung. Wer gibt, muss nicht brauchen. Wer gibt, ist nie in der Position des Empfangenden \u2013 also nie in der Position des Ausgelieferten.',
+    'Du vertraust Menschen \u2013 bis zu einem Punkt. Dieser Punkt liegt genau dort wo du anfangen m\u00fcsstest wirklich etwas zu brauchen. Wo du zeigen m\u00fcsstest dass da etwas fehlt. Dass du nicht alles alleine tr\u00e4gst. Das ist der Moment in dem sich etwas in dir zusammenzieht.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Die Ersch\u00f6pfung die du tr\u00e4gst sitzt nicht im Kopf. Sie sitzt im K\u00f6rper.',
+    'Meistens im Bauch \u2013 ein leises Ziehen das da ist wenn du zu viel gegeben hast. In den Schultern die sich nach einem langen Tag f\u00fcr andere um einen halben Zentimeter heben. In dem Atem der manchmal flacher wird wenn du merkst dass jemand schon wieder etwas braucht und du eigentlich leer bist.',
+    'Du h\u00f6rst diese Signale. Aber du h\u00f6rst ihnen oft erst dann zu wenn sie laut genug sind um nicht mehr ignoriert zu werden. Bis dahin funktionierst du weiter.',
+    'Das ist kein Fehler. Das ist ein sehr trainiertes System. Dein K\u00f6rper hat gelernt: die eigenen Signale kommen nach den Signalen der anderen.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Es gibt einen Typ Mensch den du immer wieder anziehst: jemand der viel braucht.',
+    'Nicht absichtlich. Aber Menschen die selbst gut f\u00fcr sich sorgen, die klar kommunizieren, die nicht besonders viel von dir wollen \u2013 die f\u00fchlen sich manchmal komisch an. Als w\u00e4re da kein Platz f\u00fcr dich. Als w\u00fcrdest du nicht gebraucht.',
+    'Also landet du immer wieder bei jemandem dem du viel geben kannst. Und das f\u00fchlt sich nach Verbindung an \u2013 weil du wei\u00dft wie man das macht.',
+    'Was dabei fast nie passiert: dass jemand fragt was du brauchst. Und wenn er fragt \u2013 wirklich fragt \u2013 sagst du meistens: Nichts, danke. Alles gut.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Meine Bed\u00fcrfnisse sind zu viel. Wenn ich zeige was ich brauche, ist das eine Belastung. Es ist selbstbezogen. Es ist schwach.',
+    'Die Stolzseite: Ich brauche nichts. Ich bin die St\u00fctze. Auf mich kann man sich verlassen.',
+    'Beide Seiten sch\u00fctzen dasselbe: die \u00dcberzeugung dass du nur liebenswert bist solange du n\u00fctzlich bist. Dass das Brauchen dich kleiner macht als das Geben.',
+    'Die Schamseite macht deine Bed\u00fcrfnisse unsichtbar. Die Stolzseite macht sie unn\u00f6tig. Beides ist eine L\u00fcge. Aber beide f\u00fchlen sich vertrauter an als die Wahrheit.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Es gibt eine Frage die unangenehm ist \u2013 gerade deshalb ist sie wichtig:',
+    'Was w\u00fcrdest du brauchen wenn du dir erlauben w\u00fcrdest zu brauchen?',
+    'Nicht was andere brauchen. Nicht was vern\u00fcnftig oder angemessen ist.',
+    'Was du brauchst.',
+  ]},
+],
+giving:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du wei\u00dft wie man f\u00fcr andere sorgt.',
+    'Das ist keine kleine Sache. Es ist eine echte F\u00e4higkeit. Du siehst was jemand braucht manchmal bevor er es selbst wei\u00df. Du bist da. Du bist verl\u00e4sslich. Du vergisst nicht. Das hat Beziehungen in deinem Leben geformt \u2013 und Menschen die wissen dass sie auf dich z\u00e4hlen k\u00f6nnen.',
+    'Aber da ist noch etwas.',
+    'Wenn du gibst, gibst du selten ganz ohne innere Buchhaltung. Nicht bewusst. Nicht als b\u00f6swillige Strategie. Aber da ist ein Teil von dir der registriert: Wer hat was bekommen. Wer hat zur\u00fcckgegeben. Wer hat sich verhalten wie erwartet \u2013 und wer nicht.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Autonomie',paras:[
+    'Hier liegt eine Spannung die leise ist aber best\u00e4ndig.',
+    'Du sorgst f\u00fcr andere \u2013 aber wei\u00dft manchmal nicht was du selbst brauchst. Nicht weil es nicht da ist. Sondern weil du so lange trainiert hast auf die Bed\u00fcrfnisse anderer zu achten dass die eigenen nach hinten ger\u00fcckt sind.',
+    'Wenn du m\u00fcde bist, arbeitest du weiter. Wenn du eigentlich Nein sagen willst, findest du einen Weg das Ja ertr\u00e4glich zu machen. Wenn du eigentlich Raum f\u00fcr dich br\u00e4uchtest, sorgst du daf\u00fcr dass der andere erst versorgt ist.',
+    'Das ist nicht Selbstlosigkeit. Das ist ein blinder Fleck f\u00fcr dich selbst.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Die Kontrolle die du in Beziehungen h\u00e4ltst zeigt sich auch k\u00f6rperlich.',
+    'Eine gewisse Spannung im Oberk\u00f6rper. Nicht permanent \u2013 aber in Momenten in denen jemand n\u00e4her kommen will als erwartet, oder in denen etwas passiert das du nicht geplant hast. Dein System bereitet sich vor. Auch wenn nichts passiert.',
+    'Ersch\u00f6pfung kommt bei dir oft sp\u00e4t. Du \u00fcberschreitest Grenzen die andere l\u00e4ngst gesp\u00fcrt h\u00e4tten \u2013 weil dein K\u00f6rper gelernt hat zu funktionieren auch wenn er leer ist. Bis er es nicht mehr kann. Dann kommt die Ersch\u00f6pfung nicht schrittweise \u2013 sie kommt auf einmal.',
+    'Das ist kein Zeichen von Schw\u00e4che. Es ist ein Zeichen dass du gelernt hast dich selbst zu \u00fcberh\u00f6ren.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Es gibt einen Moment in Beziehungen der dir schwer f\u00e4llt.',
+    'Wenn jemand nicht auf deine Art braucht. Wenn er nicht die F\u00fcrsorge annimmt die du gibst. Wenn er stattdessen etwas anderes will \u2013 dich kennen, dich sehen, dich ohne Agenda. Das f\u00fchlt sich ungewohnt an. Manchmal \u00fcberw\u00e4ltigend.',
+    'Du bist gut wenn du wei\u00dft was gebraucht wird und es geben kannst. Du bist weniger gut wenn das Skript nicht stimmt. Wenn jemand kommt und sagt: Ich brauche nichts von dir. Ich will nur bei dir sein.',
+    'Das ist die Stelle wo das Profil sichtbar wird. Nicht im Geben \u2013 sondern im Nicht-wissen-was-tun wenn niemand etwas braucht.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Wenn ich nichts gebe, bin ich nichts wert. Mein Wert kommt davon dass ich n\u00fctzlich bin.',
+    'Die Stolzseite: Ich sorge f\u00fcr andere besser als irgendjemand sonst. Ich bin verl\u00e4sslich, ich bin da, ich vergesse nicht.',
+    'Beide sch\u00fctzen dieselbe \u00dcberzeugung: dass du ohne das Geben nicht ausreichend bist. Dass Liebe eine Gegenleistung erfordert.',
+    'Das ist nicht deine Wahrheit. Das ist eine alte Lektion aus einer Zeit in der es sich so angef\u00fchlt hat als w\u00e4re das die Regel.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Es gibt etwas das du fast nie tust: einfach empfangen. Ohne es auszugleichen. Ohne sofort zur\u00fcckzugeben.',
+    'Nicht weil es dir unm\u00f6glich w\u00e4re. Sondern weil es sich so ungewohnt anf\u00fchlt dass es fast wie Schuld wirkt.',
+    'Was w\u00e4re wenn das n\u00e4chste Mal wenn jemand etwas f\u00fcr dich tut \u2013 du es einfach annimmst. Ohne Plan. Ohne Gegenzug.',
+    'Was w\u00fcrde das ausl\u00f6sen?',
+  ]},
+],
+sentinel:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du liest Situationen schnell.',
+    'Schneller als die meisten. Du wei\u00dft fr\u00fch wer was will. Du siehst Muster bevor sie sich entfaltet haben. Du planst Schritte voraus \u2013 nicht weil du misstrauisch bist, sondern weil es sich einfach so anf\u00fchlt als w\u00e4re das normal. Als w\u00fcrde jeder so denken.',
+    'Die meisten denken nicht so.',
+    'Die meisten gehen in einen Raum und erleben ihn. Du gehst in einen Raum und liest ihn. Das ist ein Unterschied. Und er hat eine Geschichte.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Kontakt',paras:[
+    'Bei diesem Profil ist die dritte Dimension besonders wichtig \u2013 weil sie erkl\u00e4rt was fehlt.',
+    'Du willst Kontakt. Echten, tiefen, wirklichen. Das ist keine schwache Sehnsucht \u2013 sie ist stark. Manchmal nachts besonders laut.',
+    'Aber echte Verbindung erfordert dass du unvorbereitet gesehen wirst. Dass jemand dich sieht ohne dass du die Situation im Griff hattest. Das \u2013 das unvorbereitete Gesehen-werden \u2013 ist genau das was das Fr\u00fchwarnsystem nicht zul\u00e4sst.',
+    'Also passiert Kontakt bei dir immer durch ein leichtes Glas. Du bist dabei, du bist pr\u00e4sent, du kannst sehr warm und sehr zugewandt sein. Aber es gibt eine letzte Schicht die sich nicht \u00f6ffnet. Weil du nie ganz sicher sein kannst.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Dein Nervensystem ist chronisch leicht aktiviert.',
+    'Das bedeutet nicht dass du nerv\u00f6s wirkst \u2013 viele Menschen mit diesem Profil wirken sehr ruhig. Die Aktivierung ist innen. Ein leichtes Hintergrundger\u00e4usch das immer da ist. Schlafen ist manchmal schwer nicht weil Gedanken rasen \u2013 sondern weil das System nicht ganz herunterf\u00e4hrt.',
+    'Entspannung die wirklich tief geht gibt es fast nur in sehr spezifischen Kontexten. Alleine. In der Natur. Manchmal beim Sport wenn der K\u00f6rper so besch\u00e4ftigt ist dass der Kopf aufh\u00f6rt zu scannen.',
+    'Der K\u00f6rper wei\u00df dass er m\u00fcde ist. Er erlaubt sich nur selten es zu zeigen.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Du w\u00e4hlst Beziehungen die dir Kontrolle lassen.',
+    'Nicht weil du kontrollierend bist. Sondern weil Kontrolle das einzige ist das sich sicher angef\u00fchlt hat. Du magst Menschen \u2013 wirklich. Aber du magst sie auf Abstand der sich handhaben l\u00e4sst.',
+    'Menschen die zu schnell zu nah kommen machen dich nicht offen. Sie machen dich kleiner. Menschen die Erwartungen stellen die du nicht vorher gesehen hast \u2013 die st\u00f6ren das System.',
+    'Was du selten erlebst: jemand der da ist ohne etwas zu wollen. Der keine Agenda hat. Der nicht erwartet dass du dich \u00f6ffnest \u2013 der es einfach h\u00e4lt wenn du es nicht tust.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Ich bin grunds\u00e4tzlich allein. Niemand ist wirklich verl\u00e4sslich. Wenn ich zeige wer ich bin, wird es gegen mich verwendet.',
+    'Die Stolzseite: Ich brauche niemanden. Ich durchschaue alles. Ich bin nie der der \u00fcberrascht wird.',
+    'Beide Seiten sch\u00fctzen dasselbe: die Verletzung die entstanden ist als Vertrauen teuer war. Die Schamseite macht dich isoliert bevor jemand anderes dich isolieren kann. Die Stolzseite macht dich unverwundbar bevor jemand eine Schw\u00e4che findet.',
+    'Das System ist brilliant. Es ist auch einsam.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Das Fr\u00fchwarnsystem hat dich besch\u00fctzt. Das ist wahr und das ist wichtig.',
+    'Aber es wei\u00df nicht dass es jetzt andere Zeiten sind. Es l\u00e4uft noch auf alten Daten.',
+    'Wann hast du zuletzt jemandem erlaubt, dich zu \u00fcberraschen \u2013 und nicht sofort analysiert was das bedeutet?',
+  ]},
+],
+flinch:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du willst geliebt werden. Wirklich, tief, ohne Bedingungen.',
+    'Und wenn jemand anf\u00e4ngt genau das zu geben \u2013 wenn jemand wirklich nah kommt, wenn du merkst dass es ernst wird, wenn da Gef\u00fchle entstehen die gr\u00f6\u00dfer sind als du geplant hattest \u2013 zieht sich etwas in dir zusammen.',
+    'Nicht weil du ihn nicht magst. Nicht weil es nicht gut w\u00e4re. Sondern weil da ein alter Reflex ist der sagt: Warte. Das ist gef\u00e4hrlich.',
+    'Das ist der Flinch. Das Zusammenzucken bevor der Schlag kommt. Auch wenn kein Schlag kommt.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Einstimmung',paras:[
+    'Hier liegt eine Schicht die das Muster komplizierter und erkl\u00e4rbarer macht.',
+    'Du gibst in Beziehungen \u2013 manchmal sehr viel. F\u00fcrsorge, Aufmerksamkeit, Pr\u00e4senz. Das ist echt. Aber es hat eine Funktion die du dir vielleicht nicht bewusst gemacht hast: Wenn du gibst, musst du nicht empfangen. Wenn du sorgst, bist du nicht in der Position des Bed\u00fcrftigen.',
+    'Das Geben ist auch Schutz.',
+    'Wer gibt bestimmt die Tiefe der Beziehung. Wer gibt kann den Abstand regulieren. Wer gibt ist nie ganz ausgeliefert.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Der Flinch ist k\u00f6rperlich.',
+    'Er sitzt im Brustkorb \u2013 ein leichtes Zusammenziehen wenn jemand zu nah kommt. In der Art wie du atmest wenn ein Gespr\u00e4ch pl\u00f6tzlich sehr ehrlich wird \u2013 flacher, kontrollierter. In der Spannung die du kaum merkst weil sie so normal geworden ist.',
+    'Manchmal gibt es Momente in denen der Brustkorb sich \u00f6ffnet. In denen die Anspannung nachl\u00e4sst. Du kennst diese Momente \u2013 sie sind selten und wertvoll. Ein Lachen das nicht geplant war. Ein Moment in dem jemand etwas gesagt hat und du nicht sofort abgewogen hast wie du darauf reagierst.',
+    'Das ist der K\u00f6rper ohne Flinch. Er ist m\u00f6glich.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Es gibt eine Art von Beziehung die du gut kannst: die intensive, anf\u00e4ngliche.',
+    'Der erste Monat. Das gegenseitige Entdecken. Die Gespr\u00e4che die bis morgens gehen. Die Energie die da ist wenn alles noch offen ist.',
+    'Und dann kommt der Punkt an dem es tiefer werden k\u00f6nnte. Wo Vertrautheit entsteht statt Intensit\u00e4t. Wo jemand anf\u00e4ngt zu verstehen wie du wirklich bist \u2013 nicht nur die Version die du in der Anfangsphase zeigst.',
+    'Das ist der Moment in dem der Flinch kommt. Du wirst kritischer. Du siehst Dinge die dich st\u00f6ren. Du findest Gr\u00fcnde warum es doch nicht passt.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Wenn jemand mich wirklich kennt, wird er gehen. Also zeige ich nur so viel wie ich riskieren kann.',
+    'Die Stolzseite: Ich bin der der geht. Ich entscheide wann etwas endet. Niemand verl\u00e4sst mich \u2013 ich verlasse zuerst.',
+    'Beide sch\u00fctzen dieselbe alte Wunde: dass Liebe und Verlust einmal dasselbe waren. Die Schamseite macht dich unsichtbar bevor jemand entscheidet was er mit dem Echten anf\u00e4ngt. Die Stolzseite gibt dir die Kontrolle \u00fcber das Ende.',
+    'Was beide nicht geben: die Erfahrung dass jemand wei\u00df wer du wirklich bist \u2013 und trotzdem bleibt.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Der Flinch ist schneller als dein Verstand. Er passiert bevor du entscheiden kannst.',
+    'Aber es gibt einen Moment nach dem Flinch. Einen Moment in dem du merkst dass du dich gerade zur\u00fcckgezogen hast.',
+    'Was w\u00e4re wenn du in diesem Moment \u2013 nur dieses eine Mal \u2013 nicht weitermachst mit dem R\u00fcckzug. Sondern einfach wartest. Und schaust was passiert.',
+  ]},
+],
+willing:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du bist fast immer freundlich.',
+    'Das ist nicht selbstverst\u00e4ndlich \u2013 und es ist nicht nichts. Du kannst mit fast jedem Menschen umgehen. Du findest selten den Weg des Konflikts wenn es einen anderen gibt. Du bist loyal, verl\u00e4sslich, da.',
+    'Und innen \u2013 da ist manchmal etwas ganz anderes.',
+    'Ein stiller Groll der sich aufbaut wenn du wieder nachgegeben hast. Eine Ersch\u00f6pfung die nicht von der Arbeit kommt. Die Frage, wann du das letzte Mal etwas getan hast weil du es wolltest \u2013 wirklich wolltest, nicht weil es erwartet wurde oder weil es die Harmonie erhielt oder weil es einfacher war als das Gespr\u00e4ch das das Nein erfordert h\u00e4tte.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Kontakt',paras:[
+    'Hier liegt eine Spannung die leise aber best\u00e4ndig ist.',
+    'Du bist bei Menschen \u2013 oft, viel, verf\u00fcgbar. Aber wirklicher Kontakt \u2013 das Gesehen-werden, das Geh\u00f6rt-werden, das Ankommen bei jemandem \u2013 das passiert seltener als die Pr\u00e4senz vermuten l\u00e4sst.',
+    'Weil Kontakt bedeutet dass jemand wei\u00df wie es dir wirklich geht. Was du wirklich willst. Was dich wirklich besch\u00e4ftigt. Und wenn er das wei\u00df, hat er Informationen \u2013 und Informationen geben Macht. Macht \u00fcber deine Stimmung. Macht \u00fcber das was du tust. Macht \u00fcber dich.',
+    'Also h\u00e4ltst du eine Schicht zur\u00fcck. Du bist dabei \u2013 aber das Innerste zeigst du selten. Auch den Menschen die dir am n\u00e4chsten sind.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Die Kompromisse die du machst sammeln sich k\u00f6rperlich.',
+    'Meistens im Nacken oder in den Schultern \u2013 eine Spannung die da ist und die du manchmal erst merkst wenn jemand fragt ob alles okay ist. Manchmal im Bauch \u2013 ein leichtes Ziehen wenn du wei\u00dft dass wieder ein Moment kommt in dem du etwas tun sollst das du nicht willst.',
+    'Dein K\u00f6rper protokolliert die Momente in denen du Ja sagst und Nein meinst. Er vergisst sie nicht. Die Ersch\u00f6pfung die du manchmal f\u00fchlst kommt nicht von zu viel Arbeit. Sie kommt von zu vielen Momenten in denen du gegen dich selbst gegangen bist.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Es gibt eine bestimmte Dynamik die sich wiederholt.',
+    'Menschen in deinem Leben lernen irgendwann: Du sagst nicht Nein. Du beschwerst dich nicht laut. Du passt dich an. Das ist angenehm \u2013 f\u00fcr sie. Und du hast diese Dynamik mitgeschaffen.',
+    'Was dabei entsteht: Beziehungen in denen deine eigenen W\u00fcnsche und Grenzen immer weniger sichtbar werden. Nicht weil die anderen b\u00f6se w\u00e4ren. Sondern weil du nie gezeigt hast dass sie existieren.',
+    'Und dann gibt es Momente in denen der aufgestaute Groll zu viel wird. In denen du dich zur\u00fcckziehst ohne Erkl\u00e4rung. In denen du kalt wirst ohne dass der andere versteht warum. Das ist das Nein das sich keinen anderen Weg gefunden hat.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Wenn ich Nein sage, verliere ich jemanden. Meine eigenen W\u00fcnsche sind nicht wichtig genug um eine Beziehung zu riskieren. Ich entt\u00e4usche immer irgendjemanden.',
+    'Die Stolzseite: Ich bin jemand auf den man sich verlassen kann. Ich mache keine Probleme. Ich bin unkompliziert. Das ist meine St\u00e4rke.',
+    'Beide sch\u00fctzen dieselbe Angst: dass wenn du wirklich du bist \u2013 mit Grenzen, mit Nein, mit eigenen W\u00fcnschen \u2013 du nicht mehr gemocht wirst.',
+    'Das stimmt nicht. Aber es f\u00fchlt sich seit sehr langer Zeit so an.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Das Nein das du nicht sagst sammelt sich irgendwo.',
+    'Es wird Groll. Oder Ersch\u00f6pfung. Oder ein pl\u00f6tzlicher R\u00fcckzug den niemand versteht.',
+    'Was w\u00e4re ein kleines Nein \u2013 kein gro\u00dfes, kein riskantes, einfach ein kleines \u2013 das du dieser Woche sagen k\u00f6nntest?',
+    'Nicht um eine Beziehung zu testen. Sondern um zu sehen was passiert. Mit dem anderen. Und mit dir.',
+  ]},
+],
+almost:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du wei\u00dft wie N\u00e4he sich anf\u00fchlt. Du kennst den Moment wenn jemand wirklich gesehen werden will \u2013 und du wei\u00dft wie man das gibt. Du kannst zuh\u00f6ren. Du kannst da sein. Du kannst jemanden so anschauen dass er das Gef\u00fchl hat, er ist der einzige Mensch im Raum.',
+    'Was du schwerer kannst: dasselbe f\u00fcr dich zulassen.',
+    'Nicht weil du es nicht willst. Das ist das Erste was man verstehen muss. Du willst es \u2013 tief, ehrlich, wirklich. Die Sehnsucht nach echter Verbindung ist bei dir keine Idee. Sie ist k\u00f6rperlich. Sie ist da wenn du nachts nicht schl\u00e4fst und an jemanden denkst. Sie ist da wenn ein Gespr\u00e4ch so gut wird dass du denkst: so sollte es immer sein.',
+    'Und dann passiert etwas. Nicht dramatisch. Oft so leise dass du es erst hinterher merkst. Der Abstand kehrt zur\u00fcck. Du wirst ein bisschen ungreifbarer. Ein bisschen weniger pr\u00e4sent. Die andere Person sp\u00fcrt es \u2013 und wei\u00df nicht was sie getan hat. Weil sie nichts getan hat.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Vertrauen',paras:[
+    'Es gibt noch eine Schicht unter der Autonomie-Liebe-Spannung. Sie macht alles komplizierter \u2013 und erkl\u00e4rbarer.',
+    'Wenn jemand dir wirklich nahekommt passiert etwas das \u00fcber Autonomieverlust hinausgeht. Da ist auch eine Frage die du dir fast nie laut stellst: Kann ich diesem Menschen vertrauen? Wirklich. Nicht strategisch. Nicht auf Probe.',
+    'Die Antwort ist fast nie ein klares Ja.',
+    'Das ist kein Zynismus. Das ist eine Erfahrung. Irgendwann hat jemand dem du vertraut hast dieses Vertrauen nicht gehalten. Es hat sich eingebrannt: Abh\u00e4ngigkeit macht verletzlich. Und verletzlich sein bedeutet dass jemand anderes Macht \u00fcber dich hat.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Die Wand existiert nicht nur im Kopf.',
+    'Sie sitzt im Brustkorb. In der Art wie du atmest wenn jemand zu nah kommt \u2013 flacher, kontrollierter, weniger. In der Anspannung in den Schultern die du kaum noch merkst weil sie so normal geworden ist. In dem Moment wenn jemand dich ber\u00fchrt \u2013 auch liebevoll, auch sicher \u2013 und ein Teil von dir sich kurz sammelt statt sich zu \u00f6ffnen.',
+    'Das ist nicht psychologisch. Das ist physiologisch. Dein Nervensystem hat gelernt: wenn jemand nah kommt, bereite dich vor. Diese Bereitschaft ist k\u00f6rperlich gespeichert. Nicht als Erinnerung. Als Reaktion.',
+    'Die Folge: Intimit\u00e4t kostet dich Energie. Du bist im Gespr\u00e4ch und gleichzeitig irgendwie wachsam. Du bist bei jemandem und gleichzeitig ein bisschen woanders.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Es gibt eine bestimmte Art von Beziehung die du immer wieder anziehst.',
+    'Jemand der auch Distanz braucht. Der unabh\u00e4ngig ist. Der dich nicht zu sehr braucht. Das f\u00fchlt sich sicher an \u2013 weil niemand zu nah kommt. Was dabei entsteht ist oft eine Verbindung die gut funktioniert \u2013 aber nie ganz landet. Zwei Menschen die sich m\u00f6gen und trotzdem irgendwie nebeneinander leben statt miteinander.',
+    'Das andere Muster: jemand der sehr nah kommen will. Der dich wirklich kennen m\u00f6chte. Am Anfang f\u00fchlt sich das gut an. Dann zu viel. Und dann findest du einen Weg raus.',
+    'Was du selten erlebst ist das Dritte: jemand der nah ist und gleichzeitig Raum l\u00e4sst. Der dich kennt ohne dich zu besitzen. Nicht weil es diese Menschen nicht gibt. Sondern weil du sie kaum reinl\u00e4sst weit genug um es zu merken.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Es gibt zwei Versionen von dir in Beziehungen. Beide echt. Beide gleichzeitig wahr.',
+    'Die Schamseite sagt: Ich bin zu viel. Meine Bed\u00fcrfnisse sind zu gro\u00df. Wenn jemand wirklich w\u00fcsste wie nah ich will, w\u00fcrde er weggehen. Also zeige ich nur so viel wie sicher ist.',
+    'Die Stolzseite sagt: Ich brauche das nicht. Ich komme alleine durch. Wer mich will muss sich das verdienen.',
+    'Beide Seiten sch\u00fctzen dasselbe \u2013 die \u00dcberzeugung dass du in deiner vollen Gr\u00f6\u00dfe zu viel oder nicht genug bist. Die Schamseite macht dich klein bevor jemand anderes es tut. Die Stolzseite macht dich unnahbar bevor jemand anderes gehen kann.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Es gibt eine Frage die wichtiger ist als alle anderen:',
+    'Wann hast du zuletzt jemandem erlaubt, wirklich f\u00fcr dich da zu sein?',
+    'Nicht dich zu unterst\u00fctzen. Nicht dir zu helfen. Wirklich f\u00fcr dich da zu sein \u2013 ohne Agenda, ohne Erwartung, einfach weil er oder sie wollte.',
+    'Und wie hat sich das angef\u00fchlt?',
+  ]},
+],
+driven:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du machst Eindruck.',
+    'Das ist keine Einbildung und kein Zufall. Du wei\u00dft wie du auftrittst. Du wei\u00dft wie du wirkst. Du hast ein Gesp\u00fcr daf\u00fcr was ein Raum von dir erwartet \u2013 und du lieferst es. Das ist eine echte F\u00e4higkeit.',
+    'Und sie kostet dich mehr als du zeigst.',
+    'Hinter dem Eindruck ist jemand der sich manchmal fragt: W\u00e4re ich immer noch gut genug wenn ich das nicht liefern w\u00fcrde? Wenn ich nicht erfolgreich w\u00e4re, nicht attraktiv, nicht so wie ich gerade bin \u2013 w\u00fcrde da noch jemand bleiben?',
+  ]},
+  {title:'Die dritte Dimension \u2013 Einstimmung',paras:[
+    'Hier liegt eine Schicht die das Antreiben erkl\u00e4rt.',
+    'Du gibst manchmal sehr viel in Beziehungen. F\u00fcrsorge, Aufmerksamkeit, Zeit. Das f\u00fchlt sich richtig an \u2013 aber es hat eine Funktion die \u00fcber Gro\u00dfz\u00fcgigkeit hinausgeht: Wenn du gibst, bist du n\u00fctzlich. Wenn du n\u00fctzlich bist, bist du sicher.',
+    'Das Geben ist Versicherung. Gegen die Frage ob du auch ohne die Leistung ausreichend bist.',
+    'Was dabei verloren geht: die Erfahrung einfach empfangen zu d\u00fcrfen. Jemanden nah zu lassen nicht weil du etwas gibst \u2013 sondern weil du einfach du bist.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Die Energie die du hast ist real. Aber sie ist oft getriebene Energie \u2013 nicht freie.',
+    'Es gibt einen Unterschied zwischen dem Gef\u00fchl von Kraft die aus dir kommt und der Energie die entsteht wenn du wei\u00dft dass du liefern musst. Letztere ist schneller, h\u00e4rter, kostet mehr.',
+    'Dein K\u00f6rper ist oft ein Projekt \u2013 etwas das optimiert, trainiert, gestaltet wird. Das ist nicht falsch. Aber manchmal dient es nicht der Freude am K\u00f6rper \u2013 sondern der Kontrolle \u00fcber das was andere sehen.',
+    'Momente in denen du deinen K\u00f6rper einfach sp\u00fcrst \u2013 ohne ihn zu bewerten, ohne Plan, ohne Optimierung \u2013 sind seltener als sie sein k\u00f6nnten.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Beziehungen beginnen f\u00fcr dich oft intensiv. Du bist pr\u00e4sent, du investierst, du bringst dich ein.',
+    'Und dann kommt der Moment in dem Vertrautheit entsteht. In dem der andere dich mit Makeln kennt. In dem die erste Intensit\u00e4t sich in etwas Ruhigeres verwandelt.',
+    'Das ist der Moment in dem du manchmal kritischer wirst. In dem du Dinge siehst die dich st\u00f6ren. In dem du dich fragst ob das wirklich das Richtige ist.',
+    'Das ist nicht Realismus. Das ist der Reflex: Verlasse bevor du verlassen wirst.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Ich habe einen grundlegenden Makel. Wenn jemand wirklich w\u00fcsste wie ich bin \u2013 nicht die Leistung, nicht das Image, sondern ich \u2013 w\u00fcrde er gehen.',
+    'Die Stolzseite: Ich bin makellos. Ich arbeite an mir. Ich bin erfolgreicher, attraktiver, besser als die meisten.',
+    'Beide sch\u00fctzen dasselbe: die fr\u00fche Erfahrung dass deine Zuneigung \u2013 dein offenes Herz \u2013 einmal nicht willkommen war. Die Schamseite glaubt das bis heute. Die Stolzseite k\u00e4mpft dagegen an.',
+    'Beide haben recht. Und beide irren sich.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Es gibt einen Moment in dem jemand dir sagt dass er dich mag. Nicht deine Leistung. Dich.',
+    'Und du nimmst es an \u2013 kurz. Und dann kommt der Gedanke: Er kennt mich ja noch nicht richtig.',
+    'Was w\u00e4re wenn er dich richtig kennt?',
+    'Was w\u00e4re wenn das der Ma\u00dfstab w\u00e4re \u2013 nicht was du leistest, sondern was er sieht wenn du nicht performst?',
+  ]},
+],
+witness:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du kannst tief f\u00fchlen.',
+    'Das ist nicht bei jedem so. Du kennst Momente in denen etwas wirklich landet \u2013 ein Gespr\u00e4ch, ein Moment mit jemandem den du liebst, eine Musik die einen Nerv trifft den du sonst nie zeigst. Das ist real und das ist kostbar.',
+    'Und gleichzeitig: manchmal bist du mitten in einem dieser Momente \u2013 und bist nicht ganz da.',
+    'Nicht weil du nicht willst. Sondern weil da ein Teil von dir ist der beobachtet. Der schaut. Der registriert was passiert statt es zu erleben. Als w\u00fcrdest du deinem eigenen Leben zuschauen von einer Stelle leicht daneben.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Vertrauen',paras:[
+    'Hier liegt das Fundament der Spaltung.',
+    'Das Herz \u00f6ffnen \u2013 wirklich \u00f6ffnen, k\u00f6rperlich und emotional gleichzeitig \u2013 erfordert vollst\u00e4ndiges Vertrauen. Nicht strategisches Vertrauen. Nicht Vertrauen auf Probe. Das Vertrauen das sagt: Auch wenn das schiefgeht, bin ich okay.',
+    'Dieses Vertrauen fehlt.',
+    'Nicht weil die Menschen in deinem Leben unzuverl\u00e4ssig w\u00e4ren. Sondern weil irgendwann N\u00e4he und Schmerz zusammengekommen sind. Weil das Offensein einmal zu teuer war.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Das Beobachten ist k\u00f6rperlich sp\u00fcrbar.',
+    'Es gibt eine leichte Anspannung \u2013 fast unmerklich \u2013 wenn Intimit\u00e4t gr\u00f6\u00dfer wird. Eine Verflachung des Atems. Ein Moment in dem du von innen schaust statt einfach da bist. Das passiert so schnell und so automatisch dass du es manchmal erst hinterher merkst.',
+    'Es gibt auch die andere Seite: Momente in denen du wirklich da bist. In denen der Beobachter kurz aufh\u00f6rt. In denen du nicht merkst wie du atmest weil du einfach atmest. Diese Momente kennst du \u2013 und du wei\u00dft dass sie anders sind als das andere.',
+    'Das ist kein Zufall. Das ist das System das kurz entschieden hat: Hier ist Sicherheit.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Du liebst Menschen in denen du etwas erkennst. Tiefe, Komplexit\u00e4t, die Bereitschaft wirklich zu reden. Diese Verbindungen sind echt und sie halten.',
+    'Aber auch in den engsten Beziehungen gibt es eine Ebene die du nicht zeigst. Nicht aus Berechnung \u2013 aus Gewohnheit. Der Beobachter ist auch in Gespr\u00e4chen dabei. Ein Teil von dir ist immer leicht au\u00dfen.',
+    'Was andere manchmal als Tiefe erleben \u2013 deine F\u00e4higkeit zuzuh\u00f6ren, deine Reflektiertheit, deine Stille \u2013 ist manchmal auch Abstand. Nicht immer. Aber manchmal.',
+    'Das Muster in Beziehungen: Du kommst nah \u2013 sehr nah manchmal. Und dann gibt es einen Schritt zur\u00fcck der sich selbst vollzieht. Nicht weg aus der Beziehung. Weg von der Stelle an der beides gleichzeitig m\u00f6glich w\u00e4re.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: So wie ich wirklich bin \u2013 mit der Spaltung, mit dem Beobachter, mit allem \u2013 bin ich zu viel oder nicht genug. Niemand kann mich wirklich kennen.',
+    'Die Stolzseite: Ich bin reflektiert. Ich verstehe mich selbst. Ich bin tiefer als die meisten.',
+    'Beide sch\u00fctzen dasselbe: die Angst dass wenn jemand das Ganze sieht \u2013 Herz und K\u00f6rper und den Beobachter und die Sehnsucht \u2013 er nicht wissen wird was er damit anfangen soll.',
+    'Das Bitter-Ironische: Die Reflexion und die Tiefe die du als Stolz tr\u00e4gst sind echt. Aber sie sind auch der Weg durch den du den echten Kontakt manchmal umgehst.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Du hast viel beobachtet. In dir. In anderen. In Momenten die vor\u00fcbergegangen sind.',
+    'Es gibt einen Moment \u2013 wahrscheinlich kennst du ihn \u2013 in dem du merkst dass du gerade beobachtest statt da zu sein.',
+    'Was w\u00e4re wenn du in diesem Moment \u2013 nur dieses eine Mal \u2013 nicht dem Beobachter folgst. Sondern dem was er beobachtet.',
+    'Was ist da?',
+  ]},
+],
+floating:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Jemand der dir wichtig ist sagt: Ich vermisse dich.',
+    'Und du bist gerade bei ihm.',
+    'Das ist der Moment der dieses Profil besser beschreibt als alles andere. Nicht weil du weggegangen bist. Nicht weil du dich versteckt hast. Sondern weil da ein Teil von dir ist der nie ganz angekommen ist \u2013 auch wenn der Rest von dir schon lange da sitzt.',
+    'Du bist kein Mensch der kalt wirkt. Das ist wichtig zu verstehen. Du kannst tief in Gespr\u00e4che gehen. Du kannst ber\u00fchren. Du kannst dich f\u00fcr andere interessieren auf eine Art die echt ist. Und gleichzeitig \u2013 wenn jemand der dich kennt ehrlich ist \u2013 wird er manchmal sagen: Ich wei\u00df nie genau ob du wirklich da bist.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Vertrauen',paras:[
+    'Hier liegt die Schicht die erkl\u00e4rt warum das Driften so hartn\u00e4ckig ist.',
+    'Wirklich ankommen \u2013 in einem Moment, bei einem Menschen, im eigenen K\u00f6rper \u2013 erfordert eine fundamentale Sicherheit. Die \u00dcberzeugung dass es okay ist hier zu sein. Dass nichts Schlimmes passiert wenn du den Schwebezustand aufgibst.',
+    'Diese \u00dcberzeugung fehlt.',
+    'Nicht als Gedanke \u2013 du w\u00fcrdest das nicht so formulieren. Aber als K\u00f6rperwissen. Als das was passiert bevor du entscheidest: eine leichte Anspannung wenn jemand zu nah kommt. Ein leises Wegdriften wenn ein Moment zu intensiv wird. Das System sagt: Hier ist es sicherer zu schweben.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Das Driften ist k\u00f6rperlich sp\u00fcrbar \u2013 aber schwer zu greifen weil es so normal geworden ist.',
+    'Dein Atem ist oft flach. Nicht dramatisch \u2013 einfach nicht ganz voll. Als w\u00fcrde der Brustraum nie ganz ausatmen. Die Energie sitzt meistens oben: Kopf, Augen, manchmal ein leichtes Kribbeln in den H\u00e4nden. Der Boden \u2013 Bauch, Beine, der Kontakt mit dem Stuhl unter dir \u2013 ist weniger pr\u00e4sent.',
+    'In Momenten k\u00f6rperlicher N\u00e4he passiert manchmal etwas Charakteristisches: du bist dabei und gleichzeitig ein bisschen woanders. Nicht weit weg. Nur einen halben Schritt. Genug um den Moment nicht ganz zu landen.',
+    'Es gibt Ausnahmen. Momente in denen du wirklich ankommst \u2013 im K\u00f6rper, im Gespr\u00e4ch, in einer Ber\u00fchrung. Diese Momente kennst du. Sie sind selten. Und sie f\u00fchlen sich anders an als das andere.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Du ziehst Menschen an die intensiv sind.',
+    'Nicht weil du Intensit\u00e4t liebst \u2013 sondern weil Intensit\u00e4t dich wach h\u00e4lt. In intensiven Momenten ist das Driften schwerer. Du bist mehr da. Das f\u00fchlt sich nach Verbindung an.',
+    'Was dabei entsteht: Beziehungen die in Hochphasen sehr nah sind \u2013 und dann flacher werden. Nicht weil die Gef\u00fchle verschwinden. Sondern weil Alltag und Vertrautheit das Driften zur\u00fcckbringen. Und dann sagt jemand: Ich vermisse dich. Und du bist gerade bei ihm.',
+    'Es gibt noch ein Muster: Menschen die wirklich nah kommen wollen, die fragen und nachfragen, die dich festhalten wollen \u2013 die machen dich nicht offener. Sie machen dich weiter weg. Weil ihr Drang anzukommen das System aktiviert.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Ich bin nicht wirklich da. Ich kann nicht wirklich lieben. Irgendetwas in mir ist kaputt oder fehlt. Andere haben einen Zugang zu sich selbst den ich nie hatte.',
+    'Die Stolzseite: Ich bin unabh\u00e4ngig. Ich brauche keine intensive Verbindung. Ich bin nicht so anh\u00e4nglich wie andere. Ich kann alleine sein.',
+    'Beide Seiten sch\u00fctzen dasselbe: die Verletzung die entstehen w\u00fcrde wenn du wirklich ank\u00e4mst und es trotzdem nicht sicher w\u00e4re. Die Schamseite sagt: Ich bin zu kaputt um anzukommen. Die Stolzseite sagt: Ich muss gar nicht ankommen.',
+    'Beides ist eine L\u00fcge. Aber beide f\u00fchlen sich vertrauter an als das Risiko des Ankommens.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Es gibt Momente in denen du wirklich da warst.',
+    'Nicht viele. Aber sie existieren. Ein Gespr\u00e4ch das so gut war dass du hinterher nicht genau wei\u00dft wie lange es gedauert hat. Ein Moment mit jemandem dem du vertraust in dem du nicht gemerkt hast wie du geatmet hast.',
+    'Das war kein Zufall. Das war du \u2013 ohne den Schwebezustand.',
+    'Wann war das zuletzt?',
+  ]},
+],
+proving:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du gibst gerne.',
+    'Das ist keine Strategie \u2013 das ist echt. Die Freude wenn jemand sich freut wegen dir. Das Gef\u00fchl wenn deine F\u00fcrsorge landet. Wenn du siehst dass du einen Unterschied gemacht hast. Das ist real.',
+    'Und es hat einen Schatten.',
+    'Irgendwann \u2013 nachts, oder nach einem langen Tag, oder in einem stillen Moment \u2013 kommt eine Frage. Nicht laut. Eher leise, beharrlich: W\u00fcrde er mich noch m\u00f6gen wenn ich aufh\u00f6re zu geben?',
+  ]},
+  {title:'Die dritte Dimension \u2013 Autonomie',paras:[
+    'Hier liegt eine Spannung die das Muster komplizierter macht.',
+    'Du gibst \u2013 aber selten wirklich frei. Weil das Geben eine Funktion hat: Sicherheit. Und wenn das Geben Sicherheit schafft, entsteht eine subtile Kontrolle dar\u00fcber wer wie nah kommt und wann.',
+    'Das bedeutet: du gibst auf deine Art. Zu deinem Tempo. Auf eine Weise die du managen kannst.',
+    'Was du schwer zul\u00e4sst: jemanden der einfach gibt. Ohne dass du wei\u00dft warum. Ohne dass du es dir verdient h\u00e4ttest. Das f\u00fchlt sich nicht wie Freiheit an \u2013 es f\u00fchlt sich an wie etwas das du nicht einordnen kannst.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Das Beweisen hinterl\u00e4sst Spuren.',
+    'Eine Grundanspannung im K\u00f6rper die du kaum merkst weil sie so konstant ist. Meistens im Brustbereich \u2013 ein leichtes Zusammenziehen wenn jemand lobt ohne dass du etwas getan h\u00e4ttest. Oder wenn jemand nett ist ohne erkennbaren Grund.',
+    'Momente der Entspannung kommen oft erst wenn du wei\u00dft dass du gebraucht wirst. Wenn die Funktion klar ist. Wenn du gibst.',
+    'Das ist die K\u00f6rper-Logik des Profils: Sicherheit entsteht durch N\u00fctzlichkeit. Und N\u00fctzlichkeit ist eine k\u00f6rperliche Erfahrung \u2013 ein leichtes Aufatmen wenn der andere sich freut. Ein Zusammenziehen wenn niemand etwas braucht.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Du ziehst Menschen an die viel brauchen.',
+    'Nicht bewusst. Aber Menschen die selbst klar wissen was sie wollen, die gut f\u00fcr sich sorgen, die nicht besonders viel von dir brauchen \u2013 mit denen wei\u00dft du manchmal nicht wie du anfangen sollst. Es gibt keine klare Rolle. Keinen Beweis zu erbringen.',
+    'Also landest du immer wieder bei jemandem dem du viel geben kannst. Das f\u00fchlt sich nach Verbindung an. Nach Sicherheit. Nach: Ich werde gebraucht, also bin ich okay.',
+    'Was dabei fast nie passiert: dass jemand sagt "Ich liebe dich nicht wegen dem was du tust" \u2013 und du es wirklich glaubst.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Ich bin nicht liebenswert ohne Grund. Ich bin zu wenig wenn ich nichts gebe. Die Liebe die ich bekomme ist verdient \u2013 nicht echt.',
+    'Die Stolzseite: Ich bin die F\u00fcrsorgende. Ich sorge besser f\u00fcr andere als die meisten. Ich werde gebraucht. Das ist mein Wert.',
+    'Beide Seiten sch\u00fctzen dieselbe \u00dcberzeugung: dass du einfach so \u2013 ohne Geben, ohne Beweis, ohne Funktion \u2013 nicht genug bist um geliebt zu werden.',
+    'Das ist nicht deine Wahrheit. Das ist eine sehr alte Lektion.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Es gibt einen Moment \u2013 du kennst ihn vielleicht \u2013 in dem jemand etwas f\u00fcr dich getan hat. Einfach so. Ohne dass du etwas gegeben h\u00e4ttest.',
+    'Und du hast dich unwohl gef\u00fchlt. Fast schuldig.',
+    'Was w\u00e4re wenn das Unbehagen in diesem Moment nicht ein Zeichen w\u00e4re dass etwas falsch ist \u2013 sondern ein Zeichen dass etwas richtig ist?',
+    'Was w\u00e4re wenn genau das \u2013 das Empfangen ohne Beweis \u2013 der Weg w\u00e4re?',
+  ]},
+],
+braced:[
+  {title:'Die Hauptgeschichte',paras:[
+    'Du wei\u00dft was du willst. Oder zumindest \u2013 du wei\u00dft es in den meisten Situationen.',
+    'Du bist jemand der Meinungen hat und sie sagt. Der nicht jeden Konsens braucht. Der in Sachfragen standh\u00e4lt auch wenn andere anderer Meinung sind. Das ist real und das ist eine echte St\u00e4rke.',
+    'Und dann gibt es Momente in denen alles anders ist.',
+    'Nicht in Diskussionen \u00fcber Inhalte. Nicht wenn es um Arbeit geht oder um Entscheidungen die abstrakt genug sind um sicher zu sein. Sondern wenn ein Konflikt pers\u00f6nlich wird. Wenn jemand wirklich aufgew\u00fchlt ist. Wenn die Emotion im Raum so gro\u00df wird dass es aufh\u00f6rt um das Thema zu gehen und anf\u00e4ngt um euch.',
+  ]},
+  {title:'Die dritte Dimension \u2013 Kontakt',paras:[
+    'Hier liegt eine Schicht die das Paradox erkl\u00e4rt.',
+    'Du bist stark nach au\u00dfen \u2013 und das bedeutet: du l\u00e4sst selten jemanden wirklich rein. Nicht weil du nicht willst. Sondern weil Rein-lassen und St\u00e4rke sich f\u00fcr dich lange ausgeschlossen haben. Wer wirklich gesehen wird ist verletzlich. Wer verletzlich ist verliert Kontrolle. Wer Kontrolle verliert wird ausgeliefert.',
+    'Also bleibt ein letzter Raum immer geschlossen.',
+    'Das erkl\u00e4rt warum du in pers\u00f6nlichen Konflikten nachgibst: weil der Konflikt droht diesen Raum zu \u00f6ffnen. Wenn jemand wirklich aufgew\u00fchlt ist und es um eure Beziehung geht \u2013 dann ist da pl\u00f6tzlich N\u00e4he im Raum. Und N\u00e4he bedeutet Sichtbarkeit. Und Sichtbarkeit ist das was das System nicht zul\u00e4sst.',
+  ]},
+  {title:'K\u00f6rper',paras:[
+    'Du tr\u00e4gst die Spannung k\u00f6rperlich.',
+    'Meistens im Nacken und in den Schultern \u2013 eine Grundanspannung die da ist. Als w\u00e4rst du immer leicht vorbereitet. Bereit f\u00fcr etwas das kommen k\u00f6nnte. Das Wort daf\u00fcr ist gebr\u00e4uchlich: braced. Abgefedert. Vorbereitet.',
+    'In Momenten in denen ein Konflikt pers\u00f6nlich wird gibt es eine k\u00f6rperliche Reaktion bevor der Verstand eingreift. Ein leichtes Zusammenziehen. Ein Flacher-werden des Atems. Die Schultern die sich unmerklich heben.',
+    'Dein K\u00f6rper wei\u00df bevor du es wei\u00dft: Hier wird es gef\u00e4hrlich.',
+  ]},
+  {title:'Beziehungsmuster',paras:[
+    'Es gibt eine Dynamik die sich in engen Beziehungen wiederholt.',
+    'Anfangs bist du klar, stark, pr\u00e4sent. Das zieht Menschen an die St\u00e4rke sch\u00e4tzen. Die wissen dass du wei\u00dft was du willst.',
+    'Und dann \u2013 wenn die Beziehung enger wird, wenn Konflikte pers\u00f6nlicher werden \u2013 merkst du dass du anf\u00e4ngst zu managen statt zu sein. Dass du den anderen liest bevor du ihn anschaust. Dass du Situationen entsch\u00e4rfst bevor sie entstehen.',
+    'Menschen die dir nahestehen sp\u00fcren manchmal: Da ist eine Version die ich kenne. Und eine die ich nicht kenne. Und ich wei\u00df nicht wie ich an die zweite komme.',
+  ]},
+  {title:'Scham- und Stolzpol',paras:[
+    'Die Schamseite: Wenn ich wirklich zeige wer ich bin \u2013 mit den Zweifeln, mit dem Nachgeben, mit allem \u2013 verliere ich den Respekt. Oder schlimmer: die Verbindung.',
+    'Die Stolzseite: Ich bin stark. Ich wei\u00df was ich will. Ich lasse mich nicht so leicht ersch\u00fcttern. Das ist wer ich bin.',
+    'Beide sch\u00fctzen dasselbe: die Erfahrung dass Abh\u00e4ngigkeit und Offenheit teuer waren. Die Schamseite versteckt das Nachgeben \u2013 weil es als Schw\u00e4che gelesen werden k\u00f6nnte. Die Stolzseite zeigt nur was sicher ist zu zeigen.',
+    'Was beide nicht erm\u00f6glichen: die Erfahrung dass jemand die ganze Version kennt \u2013 stark und nachgebend, klar und unsicher \u2013 und trotzdem bleibt.',
+  ]},
+  {title:'Wachstumsrichtung',paras:[
+    'Es gibt einen Moment in dem du in einem pers\u00f6nlichen Konflikt nachgegeben hast \u2013 und du wusstest dass es falsch war. Nicht moralisch falsch. Falsch f\u00fcr dich.',
+    'Was w\u00e4re wenn du in dem n\u00e4chsten solchen Moment \u2013 nur dieses eine Mal \u2013 nicht nachgibst?',
+    'Nicht um zu gewinnen. Nicht um recht zu haben.',
+    'Sondern um zu sehen was passiert wenn du bleibst.',
+  ]},
+],
+};
+
+window.addEventListener('load',function(){
+  document.getElementById('btn-start').addEventListener('click',function(){show('question');render();});
+  document.getElementById('btn-next').addEventListener('click',function(){
+    var q=Q[ORDER[cur]];
+    if(ans[q.id]===undefined)return;
+    if(cur<Q.length-1){cur++;render();}else{showResult();}
+  });
+  document.getElementById('btn-back').addEventListener('click',function(){if(cur>0){cur--;render();}});
+  document.getElementById('qcontent').addEventListener('click',function(e){
+    var el=e.target.closest('[data-a]');
+    if(!el)return;
+    ans[el.getAttribute('data-id')]=parseInt(el.getAttribute('data-v'));
+    render();
+  });
+
+  document.addEventListener('click',function(e){
+    if(e.target.tagName==='A'&&e.target.href)return;
+    // CTA button -> show report
+    if(e.target.id==='cta-btn'){
+      showReport();
+      return;
+    }
+    if(e.target.id==='go-feedback'){show('feedback');return;}
+    if(e.target.id==='share-report-btn'||e.target.closest('#share-report-btn')){
+      var p=P[curProfile];
+      var txt='Ich bin '+p.name+'. Kein normaler Persönlichkeitstest – dieser sagt dir nicht wie du bist sondern warum. Was bist du? https://elegant-bavarois-b0bfae.netlify.app';
+      if(navigator.share){navigator.share({title:'Mein NARM-Profil: '+p.name,text:txt,url:'https://elegant-bavarois-b0bfae.netlify.app'});}
+      else{navigator.clipboard.writeText('https://elegant-bavarois-b0bfae.netlify.app').then(function(){var b=document.getElementById('share-report-btn');if(b){b.innerHTML='Link kopiert ✓';}});}
+      return;
+    }
+    if(e.target.id==='share-btn-report'||e.target.closest('#share-btn-report')){var p=P[curProfile];if(navigator.share){navigator.share({title:'Mein NARM-Profil: '+p.name,text:'Ich bin '+p.name+'. Kein normaler Persönlichkeitstest – dieser sagt dir nicht wie du bist sondern warum. Was bist du? https://elegant-bavarois-b0bfae.netlify.app',url:'https://elegant-bavarois-b0bfae.netlify.app'});}else{navigator.clipboard.writeText('https://elegant-bavarois-b0bfae.netlify.app').then(function(){var b=document.getElementById('share-btn-report');if(b)b.textContent='Link kopiert ✓';});}return;}
+    // Feedback buttons
+    var fb=e.target.closest('[data-fb]');
+    if(fb){
+      var type=fb.getAttribute('data-fb');
+      var parent=fb.parentNode;
+      parent.querySelectorAll('[data-fb="'+type+'"]').forEach(function(b){b.classList.remove('sel');});
+      fb.classList.add('sel');
+      checkFeedbackReady();
+      return;
+    }
+    // Submit feedback
+    if(e.target.id==='fb-submit'&&e.target.classList.contains('rdy')){
+      show('preis');
+      return;
+    }
+    if(e.target.id==='preis-submit'){
+      sendFeedback();
+      return;
+    }
+  });
+});
+
+function showReport(){
+  var p=P[curProfile];
+  var R=REPORTS[curProfile]||[];
+  var h='<p class="rl">Vollständiger Report</p>';
+  h+='<h2 class="rn" style="color:'+p.c+'">'+p.name+'</h2>';
+  h+='<p class="rd" style="margin-bottom:28px">'+p.dl+'</p>';
+  R.forEach(function(section){
+    h+='<p style="font-size:10px;font-weight:500;letter-spacing:.08em;color:var(--t3);text-transform:uppercase;margin:20px 0 8px;font-family:-apple-system,sans-serif">'+section.title+'</p>';
+    section.paras.forEach(function(para){
+      if(para.indexOf('Aber hier ist was auch wahr ist')===0){
+        h+='<div style="background:var(--bg2);border-radius:12px;padding:16px;border-left:2px solid var(--acc);margin:0 0 14px">';
+        h+='<p style="font-size:10px;font-weight:500;color:var(--acc);letter-spacing:.06em;text-transform:uppercase;margin:0 0 8px">Deine Stärke</p>';
+        h+='<p style="font-size:15px;color:var(--t);line-height:1.75;margin:0">'+para+'</p>';
+        h+='</div>';
+      } else {
+        h+='<p style="font-size:15px;color:var(--t);line-height:1.75;margin:0 0 14px">'+para+'</p>';
+      }
+    });
+  });
+  h+='<div style="height:.5px;background:var(--bd);margin:28px 0 24px"></div>';
+  h+='<div style="height:.5px;background:var(--bd);margin:32px 0 28px"></div>';
+  h+='<div style="height:.5px;background:var(--bd);margin:28px 0 20px"></div>';
+  h+='<button class="sbtn" id="go-feedback">Feedback geben →</button>';
+  h+='<button id="share-report-btn" style="display:flex;align-items:center;justify-content:center;gap:8px;width:100%;background:none;border:.5px solid var(--bd);border-radius:20px;padding:14px;font-size:14px;color:var(--t);cursor:pointer;margin-top:10px;-webkit-appearance:none" onclick="doShare()">Ergebnis teilen</button>';
+  h+='<p style="text-align:center;margin-top:20px;font-size:13px;color:var(--t3)">Von <a href="z_about.html" style="color:var(--acc);text-decoration:none;font-weight:500">Marcel Braun</a>, NARM Coach</p>';
+  document.getElementById('report-content').innerHTML=h;
+  show('report');
+}
+
+function sendFeedback(){
+  var t=document.querySelector('#s-feedback [data-fb="treffer"].sel');
+  var r=document.querySelector('#s-feedback [data-fb="report"].sel');
+  var em=document.querySelector('#s-feedback [data-fb="empfehlung"].sel');
+  var pr=document.querySelector('#s-preis [data-fb="preis"].sel');
+  fetch('https://zyluzozzhflwfqytanik.supabase.co/rest/v1/Feedback',{
+    method:'POST',
+    headers:{
+      'Content-Type':'application/json',
+      'apikey':'sb_publishable_pp737teUzM5FH5VO8ishdg_D0q82OBE',
+      'Authorization':'Bearer sb_publishable_pp737teUzM5FH5VO8ishdg_D0q82OBE',
+      'Prefer':'return=minimal'
+    },
+    body:JSON.stringify({
+      profil:P[curProfile]?P[curProfile].name:curProfile,
+      getroffen:t?t.getAttribute('data-v'):'?',
+      report_qualitaet:r?r.getAttribute('data-v'):'?',
+      weiterempfehlung:em?em.getAttribute('data-v'):'?',
+      zahlungsbereitschaft:pr?pr.getAttribute('data-v'):'nicht angegeben'
+    })
+  }).then(function(){show('thanks');}).catch(function(){show('thanks');});
+}
+function checkFeedbackReady(){
+  var t=document.querySelector('#s-feedback [data-fb="treffer"].sel');
+  var r=document.querySelector('#s-feedback [data-fb="report"].sel');
+  var em=document.querySelector('#s-feedback [data-fb="empfehlung"].sel');
+  var btn=document.getElementById('fb-submit');
+  if(btn) btn.className='fsubmit'+(t&&r&&em?' rdy':'');
+}
+
+
+function doShare(){
+  var p=P[curProfile];
+  var name=p?p.name:'diesem Test';
+  var url='https://elegant-bavarois-b0bfae.netlify.app';
+  var txt='Ich bin '+name+'. Kein normaler Persönlichkeitstest – dieser sagt dir nicht wie du bist sondern warum. Was bist du? '+url;
+  if(navigator.share){navigator.share({title:'Mein NARM-Profil: '+name,text:txt,url:url});}
+  else{navigator.clipboard.writeText(url).then(function(){alert('Link kopiert!');}).catch(function(){prompt('Link:',url);});}
+}
+})();
+</script>
+</body>
+</html>
